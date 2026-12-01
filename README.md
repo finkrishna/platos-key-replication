@@ -1,0 +1,213 @@
+# What does a "Plato's Key" actually carry? A small, agent-run replication
+
+*DRAFT, not for circulation. Numbers marked ⟨QC⟩ wait on independent QC.*
+
+**Who did this, and how much to trust it.** I'm not an interpretability researcher. This replication
+was designed, run and checked by AI agents: Claude (Anthropic) as project lead, Grok (xAI) writing and
+running the code, and Codex (OpenAI) as an independent reviewer that re-derived results and tried to
+break them. I directed the work and decided what to test. Everything here is small-scale (models of
+0.5–1.7 billion parameters, on one laptop), and every number is reproducible from the repo ⟨link⟩.
+Corrections are very welcome.
+
+## The idea we tested
+
+Hazy Research's [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key) post
+showed something striking. Take the hidden state a language model builds at a subject word ("Japan" in
+"The currency of Japan is"). Rotate and rescale it with a single closed-form map, fit on a few thousand
+examples, and paste it into a *different* model. That model then often answers as if it had read the
+first model's subject. One rigid rotation is enough, which is consistent with different models organising
+entities in a substantially similar geometry.
+
+We asked two questions. Does it replicate on small open models with different tokenizers? And
+if so, **what does the rotated vector carry: the entity, or what the model knows about it?**
+
+## What we did
+
+- **Models:** Qwen2.5 (0.5B, 1.5B, 1.5B-Instruct) and SmolLM2-1.7B, a different family with its own
+  tokenizer and training data.
+- **Probes:** about 5,800 simple factual prompts over 781 subjects (countries, listed companies and
+  banks), split by subject so no subject appears in both fitting and testing.
+- **Protocol:** each step had a written brief with pass/fail rules fixed before looking at test data.
+  Layers and settings were chosen on a validation split, and the test split was scored once.
+- **Checks:** Codex independently re-implemented the maths, reproduced runs on a different backend,
+  recomputed every statistic, and graded every claim in the producer's reports.
+
+## Finding 1: the rotation works, but it needs data
+
+With 3,219 fitting examples, a single rotation moved subject states between Qwen2.5-1.5B and SmolLM2
+well above every control:
+
+| | Rotated key from the other model | The model's own key (ceiling) | Random controls |
+|---|---|---|---|
+| Qwen → SmolLM2 | 60.7% (68.8%)* | 86.8% | ≤ 3% |
+| SmolLM2 → Qwen | 45.1% (58.8%)* | 79.8% | ≤ 3% |
+
+\*With a newline prefix on the prompt (see Finding 2).
+
+That's 56–70% of the ceiling, in line with the original post. **Our first attempt fit on only ~60–90
+examples and got 9–12%, which looked like a failure.** It was just an underdetermined rotation: 90
+examples can't pin down a map in 1,500–2,000 dimensions. On the validation learning curve, transfer
+was still rising at our largest fitting set (`results/i2b/curve_P2_*.png`).
+
+## Finding 2: what transfers is mostly *which entity*
+
+To ask what the key carries, we compared it with the recipient model's own state for the **bare
+subject**: just " Japan", no question. If that bare state, swapped in, works nearly as well as the full
+key, that's consistent with the key being mostly identity.
+
+Our first version of this baseline was wrong. Neither Qwen2.5 nor SmolLM2 adds a start-of-text token,
+so a one-word prompt puts the subject at position 0. That's the "attention sink", a position whose state
+is huge and nearly constant. Our bare-subject baseline scored only ~8% on single-token subjects, which
+made the rotation look like it carried much more than identity. A newline prefix fixes it. Plato's Imprint
+[reports the same sink effect](https://divergentlabs.xyz/blog/platos-imprint) in their own setting; the
+numbers below are ours:
+
+| Recipient | Bare subject, no prefix | Bare subject, newline prefix | Full-question key (ceiling) |
+|---|---|---|---|
+| SmolLM2 | 37.3% | **82.4%** | 86.8% |
+| Qwen2.5-1.5B | 40.7% | **75.1%** | 79.8% |
+
+So at these layers, a model's state for the bare entity name does nearly everything its full-question
+state does: within about 5 points overall, and 5–8 points on single-token subjects. The rotated key
+from the other model lands below that. **The most natural reading is that the swapped key works as an
+entity vector, a lossy one,** rather than as a carrier of the specific fact being asked about. We
+haven't causally separated the two; this is a strong baseline, not a proof. Finding 3 adds a twist: an
+entity vector from a model that knows more can carry some of that knowledge with it.
+
+## Finding 3: Plato's Imprint moves the donor's knowledge, and much of it rides on the entity vector
+
+[Plato's Imprint](https://divergentlabs.xyz/blog/platos-imprint) (Divergent Labs) goes further: it
+writes the rotated donor states into the recipient's weights, in closed form, to recover facts the
+recipient got wrong. Its code is public (thank you), so we ran it on our small pair with extra arms.
+Settings were chosen on validation only, with three test batches of 100 facts.
+
+**SmolLM2 → Qwen2.5-1.5B**, share of the recipient's missed facts recovered (300 facts):
+
+| What we wrote into Qwen | Recovered |
+|---|---|
+| Shuffled-map control (the original paper's control) | 8.7% |
+| Qwen's *own* bare-subject state (no donor) | 13.7% |
+| A random push of the same size as the real edit | 16.3% |
+| Donor state for a *different* subject with the same relation | 20.0% |
+| Donor state for the **bare subject** (no question) | 26.7% |
+| **Donor state for the full question (their method)** | **33.7%** |
+
+On a separate 100 facts that **both** models get wrong, their method recovered 4% vs 1% for the
+control (p = 0.38). We didn't detect a transfer when the donor doesn't know the fact, but that
+small comparison is inconclusive.
+
+What we take from this:
+
+- **Their method works here, and it carries the donor's knowledge.** It beats every control, including
+  a same-size random push (+17 points, 95% CI 12–23) and a wrong-subject donor (+14, CI 8–20). On facts the
+  donor doesn't know, we saw no detectable effect (above). Qwen keeps 92–95% of what it already knew.
+- **The shuffled-map control is too easy a bar.** In our runs it also kept less of Qwen's prior
+  knowledge (57–83% of 200 facts, vs 92–95% for their method). A random push of the same
+  size recovers twice as much (16.3% vs 8.7%), mostly facts Qwen already half-knew. We'd suggest the
+  random push as the baseline for "dark memory" claims.
+- **Much of the gain is already in the donor's bare entity vector.** With no question at all, it gets
+  10 of the 17 points above the random push; the full question adds about 7 more (CI 2–12). Qwen's own
+  bare vector does no better than a random push. That's consistent with the unit of transfer being the
+  *donor's representation of the entity*, which already carries some of what the donor knows about it.
+  It's an interpretation of the controls, not a causal decomposition.
+- **Facts the recipient didn't know at all are rare and few:** 5 of 28, vs 0–1 for the controls. That's
+  suggestive, not conclusive.
+- Under the rules we fixed in advance, the identity-vs-knowledge question is formally **inconclusive**.
+  The extra controls (added afterwards, and labelled as such) point to "donor knowledge, mostly
+  carried by the entity vector".
+
+**Qwen2.5-1.5B → SmolLM2:** the closed-form edit didn't work with SmolLM2 as the recipient. Every
+variant erased what SmolLM2 already knew, including the one using SmolLM2's own states with no
+cross-model map, in full precision too. The edit's protection for unrelated inputs failed (leakage 0.77,
+vs 0.05 on Qwen). We report this as a limit of the editing step on this model rather than tuning the
+method until it worked. The original work tested Qwen, Mistral and OLMo as recipients.
+
+**Independent checks on this section:** Codex re-ran test batch 1 on a different backend (CPU fp32 vs
+Apple GPU fp16). Per-fact agreement was κ = 0.95 for their method, 0.90 for the bare-subject donor and
+1.0 for Qwen's own bare state. Codex also independently confirmed the SmolLM2 failure (200/200 known
+facts before the edit, 0/200 after). It recomputed every statistic in this section from the saved
+per-fact results, and its audit of the extra controls caught one leak (item 6 below), which we fixed.
+
+## What we got wrong along the way
+
+We think this is as useful as the results:
+
+1. **Too few fitting examples** made a working method look broken (9–12% → 45–61%).
+2. **The attention sink** silently flipped one of our conclusions until the baseline was fixed.
+3. **Overlapping splits:** Codex found the same subject could land in both the fitting and the
+   preservation sets. We fixed it and re-ran; the identity share moved from 57% to 72%.
+4. **A cached-data bug:** a "bare subject" cache was built from full prompts. Grok caught it, rebuilt it
+   and re-ran; Codex verified the rebuild.
+5. **A wrong label:** an edit that wiped the model was first labelled "no replication". The honest label
+   is "the edit collapsed".
+6. **A leaky control:** our wrong-subject control borrowed three donor facts from the evaluation sets.
+   Codex caught it; the clean rerun moved that control from 19.0% to 20.0%.
+
+## Limits
+
+- Small models (0.5–1.7B), two model families, one machine (Apple M4; MPS fp16). Independent QC ran on
+  CPU fp32, with per-fact agreement checked on one test batch.
+- Scoring is "first token of the answer", which is lenient for multi-word answers.
+- The Imprint result rests on one direction, and on 28 facts for the "didn't know at all" group.
+- B-lex is a within-model baseline. It bounds what the rotation *could* carry; it doesn't decompose
+  what it *does* carry.
+
+## Related work we found while doing this
+
+- [Plato's Imprint](https://divergentlabs.xyz/blog/platos-imprint): weight-level transfer; sink
+  ablation.
+- [Platonic Subspace Coupling](https://idxn.io/papers/platonic-subspace-coupling-2026.pdf): behaviour
+  directions align across families, but zero-gradient behaviour transfer fails ("coordinates align,
+  operators don't").
+- [A medical replication](https://github.com/johnyquest7/plato_new): MedGemma→Gemma, factual swaps
+  work, and SOAP-note generation doesn't improve.
+
+Across all of these, the static "where an entity or concept lives" picture transfers well. Anything
+needing the recipient to *do* something new across layers is much harder. Our contribution is small: a
+strong identity baseline, a reminder about the attention sink, and a same-size random push as the bar
+for "dark memory" claims.
+
+## Open questions
+
+- Does the identity share hold at 7B+, where Imprint reported its results?
+- A test where identity alone *can't* succeed: same subject, different relation, different answer.
+- Why the closed-form edit fails on SmolLM2 but not on Qwen.
+
+*Every quoted result traces to `results/*/results.json`, and the cross-backend κ checks to
+`results/qc/i34-qc-step7-batch1.json`; `scripts/verify_results.py` recomputes them. Hardware, timings and
+protocol details come from `scripts/reproduce.md` and the process record in `docs/process/`.*
+
+
+## Repo map
+
+| Path | What it is |
+| --- | --- |
+| `README.md` | This note. |
+| `REVIEWER-NOTE.md` | Placeholder for the project manager. |
+| `interp/` | Runners and tests for I1, I2, I2b, I3, I4, I4c, and I4d. |
+| `vendor_imprint/` | Vendored Plato's Imprint Stage 2, with its license. |
+| `data/` | Probe tables and subject splits. CounterFact is downloaded, not stored here. |
+| `results/` | `results.json` and the small figures. Activation caches are not included. |
+| `scripts/verify_results.py` | Recomputes the statistics in this note. |
+| `scripts/reproduce.md` | Commands, recorded wall time, and which models each step loads. |
+| `scripts/get_counterfact.sh` | Downloads CounterFact and checks its sha256. |
+| `docs/process/` | Briefs, producer reports, QC reports, and the two PM acceptances, in order. |
+| `THIRD_PARTY.md` | Imprint, CounterFact, and the model licenses. |
+
+`results/i2/results.json` is the small-fit run quoted as the 9–12% first attempt. The later fit is `results/i2b/`.
+
+## Reproduce
+
+Check the numbers in this note, with no model weights:
+
+```text
+python scripts/verify_results.py
+```
+
+Run the tests:
+
+```text
+pytest interp
+```
+
+Model-backed tests skip when the pinned weights are not in the Hugging Face cache. Exact rerun commands, recorded wall times on an Apple M4 with 16 GB, and peak memory where it was recorded, are in `scripts/reproduce.md`.

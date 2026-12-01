@@ -1,0 +1,1 @@
+Vendored from https://github.com/divergentlabsxyz/platos-imprint commit 26f53a1 (scripts/run_h60.py Stage 2). MIT License. Device/dtype are the only intended functional changes.

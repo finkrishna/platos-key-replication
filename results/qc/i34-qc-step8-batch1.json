@@ -1,0 +1,72 @@
+{
+  "step": 8,
+  "direction": "smol_to_q15",
+  "test_batch": 1,
+  "lambda": 2.0,
+  "device": "CPU",
+  "dtype": "fp32",
+  "batch_size": 4,
+  "ru_maxrss_bytes_peak": 9674653696,
+  "controls": {
+    "FULL": {
+      "hits": 33,
+      "n": 100,
+      "dark_hits": 28,
+      "dark_n": 72,
+      "absent_hits": 5,
+      "absent_n": 28
+    },
+    "SHUF": {
+      "hits": 6,
+      "n": 100,
+      "dark_hits": 6,
+      "dark_n": 72,
+      "absent_hits": 0,
+      "absent_n": 28
+    },
+    "RAND-DIR": {
+      "hits": 14,
+      "n": 100,
+      "dark_hits": 13,
+      "dark_n": 72,
+      "absent_hits": 1,
+      "absent_n": 28,
+      "vs_FULL_mcnemar": {
+        "n10": 6,
+        "n01": 25,
+        "discordant": 31,
+        "p_two_sided": 0.0008779102936387062
+      },
+      "vs_SHUF_mcnemar": {
+        "n10": 12,
+        "n01": 4,
+        "discordant": 16,
+        "p_two_sided": 0.076812744140625
+      }
+    },
+    "WRONG-SUBJ-DONOR": {
+      "hits": 16,
+      "n": 100,
+      "dark_hits": 15,
+      "dark_n": 72,
+      "absent_hits": 1,
+      "absent_n": 28,
+      "vs_FULL_mcnemar": {
+        "n10": 8,
+        "n01": 25,
+        "discordant": 33,
+        "p_two_sided": 0.004551384132355452
+      },
+      "vs_SHUF_mcnemar": {
+        "n10": 13,
+        "n01": 3,
+        "discordant": 16,
+        "p_two_sided": 0.021270751953125
+      }
+    }
+  },
+  "donor_knows_nothing": {
+    "n": 0,
+    "status": "inapplicable: frozen batch selected donor-right/recipient-wrong facts"
+  }
+}

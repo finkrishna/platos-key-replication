@@ -1,0 +1,24 @@
+{
+  "step": 9,
+  "direction": "P2_q15_to_smol",
+  "pairs": 100,
+  "layer_B": 10,
+  "device": "CPU",
+  "dtype": "fp32",
+  "batch_size": 4,
+  "b_lex_nl": {
+    "hits": 77,
+    "n": 100,
+    "producer_hits": 77,
+    "agreement": 100,
+    "discordant": 0
+  },
+  "self_swap": {
+    "hits": 96,
+    "n": 100,
+    "producer_hits": 96,
+    "agreement": 100,
+    "discordant": 0
+  },
+  "peak_rss_bytes": 10479681536
+}
