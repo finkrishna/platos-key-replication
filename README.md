@@ -83,6 +83,8 @@ Settings were chosen on validation only, with three test batches of 100 facts.
 
 **SmolLM2 → Qwen2.5-1.5B**, share of the recipient's missed facts recovered (300 facts):
 
+![What does Plato's Imprint actually transfer? Bar chart of recovery by edit target](figures/imprint_controls.png)
+
 | What we wrote into Qwen | Recovered |
 |---|---|
 | Shuffled-map control (the original paper's control) | 8.7% |
@@ -197,6 +199,8 @@ protocol details come from `scripts/reproduce.md` and the process record in `doc
 `results/i2/results.json` is the small-fit run quoted as the 9–12% first attempt. The later fit is `results/i2b/`.
 
 ## Reproduce
+
+The Finding 3 chart is drawn from `results/i4/results.json` by `python scripts/make_imprint_chart.py`.
 
 Check the numbers in this note, with no model weights:
 
