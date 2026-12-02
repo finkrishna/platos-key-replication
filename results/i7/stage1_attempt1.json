@@ -1,0 +1,204 @@
+{
+  "task": "I7",
+  "stage": 1,
+  "status": "ERROR",
+  "gpu": {
+    "n_gpu": 2,
+    "total_bytes": 31272075264,
+    "devices": [
+      {
+        "index": 0,
+        "name": "Tesla T4",
+        "total_bytes": 15636037632
+      },
+      {
+        "index": 1,
+        "name": "Tesla T4",
+        "total_bytes": 15636037632
+      }
+    ]
+  },
+  "models": {
+    "mistral": {
+      "repo": "mistralai/Mistral-7B-v0.3",
+      "revision": "caa1feb0e54d415e2df31207e5f4e273e33509b1"
+    },
+    "qwen": {
+      "repo": "Qwen/Qwen2.5-7B",
+      "revision": "d149729398750b98c0af14eb82c78cfe92750796"
+    }
+  },
+  "protocol": {
+    "lambdas": [
+      0.5,
+      2.0,
+      5.0,
+      20.0
+    ],
+    "lambda_rule": "argmax VAL FULL overall; ties prefer 5.0 then the larger \u03bb",
+    "beta": 0.8,
+    "alpha": 0.5,
+    "gamma_frac": 0.02,
+    "band": [
+      0.2,
+      0.8
+    ],
+    "n_fit": 1200,
+    "n_bg": 600,
+    "n_preserve": 200,
+    "n_val": 100,
+    "n_test_batch": 100,
+    "test_seeds": [
+      1,
+      2,
+      3
+    ],
+    "val_seed": 0,
+    "seed": 20261130,
+    "swap_layer": "mid-depth paired layer, pre-stated, not swept",
+    "swap_fit": "all one-per-subject both-known records outside the swap targets. Both-known at 7B is under 3000, so the fit cannot reach 3000.",
+    "bare_imprint": "leading space, eot_bos sink, I4 BARE-D",
+    "bare_swap": "leading newline on the bare subject, B-lex(nl)",
+    "skipped": "paraphrase and neighborhood are not scored. The pre-registered questions use transfer, absent, preservation, and the controls.",
+    "woodbury": "fp32 solve on CPU, fp32 add on CPU, stored fp16"
+  },
+  "directions": {
+    "mistral_to_qwen": {
+      "direction": "mistral_to_qwen",
+      "sizes": {
+        "val_idx": 100,
+        "test_batches": [
+          100,
+          100,
+          100
+        ],
+        "preserve_idx": 200,
+        "train_idx": 1200,
+        "bg_idx": 600
+      },
+      "n_both": 2392,
+      "n_cand": 983,
+      "n_deduped": 2351,
+      "swap_plan": {
+        "fit_n": 2157,
+        "n_pairs_before_token_filter": 192,
+        "n_both_subjects": 2357,
+        "fit_below_3000": true,
+        "reason_if_below_3000": "Both-known subjects after one-record dedup are the whole intersection. The fit uses every both-known subject outside the 200 swap targets."
+      },
+      "dkn_n": 100,
+      "wrong_subj_extra_ids": [
+        4028,
+        10000,
+        8796,
+        9964,
+        593,
+        8177,
+        5977,
+        117,
+        9770,
+        7628,
+        2780,
+        4904,
+        6514,
+        1203,
+        2452,
+        2277,
+        3652,
+        12329
+      ],
+      "paired_layers": [
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          16
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          21,
+          18
+        ],
+        [
+          22,
+          19
+        ],
+        [
+          23,
+          20
+        ],
+        [
+          24,
+          21
+        ],
+        [
+          25,
+          22
+        ]
+      ],
+      "swap_layer": {
+        "l_A": 16,
+        "l_B": 14,
+        "rule": "pre-stated mid depth: l_B = round(0.50 * (L_B-1)), l_A = round(l_B * (L_A-1) / (L_B-1)). Not chosen from scores."
+      }
+    }
+  },
+  "counterfact_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+  "n_prompts": 14708,
+  "recall": {
+    "mistral": 3375,
+    "qwen": 2909
+  },
+  "error": "RuntimeError: model load failed: sdpa/dtype: OutOfMemoryError: CUDA out of memory. Tried to allocate 6.73 GiB. GPU 0 has a total capacity of 14.56 GiB of which 574.81 MiB is free. Including non-PyTorch memory, this process has 14.00 GiB memory in use. Of the allocated memory 13.85 GiB is allocated by PyTorch, and 19.81 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf) | sdpa/torch_dtype: OutOfMemoryError: CUDA out of memory. Tried to allocate 6.73 GiB. GPU 0 has a total capacity of 14.56 GiB of which 574.81 MiB is free. Including non-PyTorch memory, this process has 14.00 GiB memory in use. Of the allocated memory 13.85 GiB is allocated by PyTorch, and 19.81 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf) | None/dtype: OutOfMemoryError: CUDA out of memory. Tried to allocate 6.73 GiB. GPU 0 has a total capacity of 14.56 GiB of which 574.81 MiB is free. Including non-PyTorch memory, this process has 14.00 GiB memory in use. Of the allocated memory 13.85 GiB is allocated by PyTorch, and 19.81 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf) | None/torch_dtype: OutOfMemoryError: CUDA out of memory. Tried to allocate 6.73 GiB. GPU 0 has a total capacity of 14.56 GiB of which 574.81 MiB is free. Including non-PyTorch memory, this process has 14.00 GiB memory in use. Of the allocated memory 13.85 GiB is allocated by PyTorch, and 19.81 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+  "elapsed_sec": 601.35,
+  "attempt": 1,
+  "kernel": "private/i7-stage1-mistral-qwen",
+  "kernel_version": 1,
+  "wall_hours": 0.167,
+  "device_hours_2xT4": 0.3341
+}

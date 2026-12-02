@@ -1,0 +1,395 @@
+{
+  "input": "results/i6/results.json",
+  "rows": [
+    {
+      "direction": "within_q15",
+      "cell": "i2b",
+      "layers": [
+        12,
+        12
+      ],
+      "n": 362,
+      "MATCHED_HIT": 321,
+      "MISMATCHED_HIT": 313,
+      "MISMATCHED_LEAK": 3,
+      "OTHER_LEAK": 0,
+      "ratio": 0.9750778816199377,
+      "leak_rate": 0.008287292817679558,
+      "CP95_one_sided_lower": 0.002262516880320474,
+      "saved_reading": {
+        "label_cell": "i2b",
+        "l_A": 12,
+        "l_B": 12,
+        "label": "identity_sufficient",
+        "n": 362,
+        "matched_k": 321,
+        "mismatched_k": 313,
+        "ratio": 0.9750778816199377,
+        "ratio_bootstrap": {
+          "n": 1000,
+          "low": 0.9327427079969864,
+          "high": 1.0221867158671585,
+          "mean": 0.9754463108437221
+        },
+        "leak_k": 3,
+        "leak_rate": 0.008287292817679558,
+        "leak_cp_lower": 0.002262516880320486,
+        "control_leak_k": 0,
+        "control_leak_rate": 0.0,
+        "identity_clause": true,
+        "relation_ratio_clause": false,
+        "relation_leak_clause": false,
+        "bootstrap_seed": 70,
+        "bootstrap_n": 1000,
+        "cluster": "source_subject",
+        "cp": "one-sided 95% Clopper-Pearson"
+      }
+    },
+    {
+      "direction": "within_q15",
+      "cell": "val_argmax",
+      "layers": [
+        8,
+        8
+      ],
+      "n": 362,
+      "MATCHED_HIT": 332,
+      "MISMATCHED_HIT": 329,
+      "MISMATCHED_LEAK": 2,
+      "OTHER_LEAK": 0,
+      "ratio": 0.9909638554216867,
+      "leak_rate": 0.0055248618784530384,
+      "CP95_one_sided_lower": 0.000982537438698166,
+      "saved_reading": {
+        "label_cell": "val_argmax",
+        "l_A": 8,
+        "l_B": 8,
+        "label": "identity_sufficient",
+        "n": 362,
+        "matched_k": 332,
+        "mismatched_k": 329,
+        "ratio": 0.9909638554216867,
+        "ratio_bootstrap": {
+          "n": 1000,
+          "low": 0.9620223025919229,
+          "high": 1.0255762264636659,
+          "mean": 0.9902511278097627
+        },
+        "leak_k": 2,
+        "leak_rate": 0.0055248618784530384,
+        "leak_cp_lower": 0.0009825374386981615,
+        "control_leak_k": 0,
+        "control_leak_rate": 0.0,
+        "identity_clause": true,
+        "relation_ratio_clause": false,
+        "relation_leak_clause": false,
+        "bootstrap_seed": 70,
+        "bootstrap_n": 1000,
+        "cluster": "source_subject",
+        "cp": "one-sided 95% Clopper-Pearson"
+      }
+    },
+    {
+      "direction": "within_smol",
+      "cell": "i2b",
+      "layers": [
+        10,
+        10
+      ],
+      "n": 397,
+      "MATCHED_HIT": 341,
+      "MISMATCHED_HIT": 334,
+      "MISMATCHED_LEAK": 0,
+      "OTHER_LEAK": 1,
+      "ratio": 0.9794721407624634,
+      "leak_rate": 0.0,
+      "CP95_one_sided_lower": 0.0,
+      "saved_reading": {
+        "label_cell": "i2b",
+        "l_A": 10,
+        "l_B": 10,
+        "label": "identity_sufficient",
+        "n": 397,
+        "matched_k": 341,
+        "mismatched_k": 334,
+        "ratio": 0.9794721407624634,
+        "ratio_bootstrap": {
+          "n": 1000,
+          "low": 0.9527998684525233,
+          "high": 1.0,
+          "mean": 0.9788374300055074
+        },
+        "leak_k": 0,
+        "leak_rate": 0.0,
+        "leak_cp_lower": 0.0,
+        "control_leak_k": 1,
+        "control_leak_rate": 0.0025188916876574307,
+        "identity_clause": true,
+        "relation_ratio_clause": false,
+        "relation_leak_clause": false,
+        "bootstrap_seed": 70,
+        "bootstrap_n": 1000,
+        "cluster": "source_subject",
+        "cp": "one-sided 95% Clopper-Pearson"
+      }
+    },
+    {
+      "direction": "within_smol",
+      "cell": "val_argmax",
+      "layers": [
+        13,
+        13
+      ],
+      "n": 397,
+      "MATCHED_HIT": 323,
+      "MISMATCHED_HIT": 319,
+      "MISMATCHED_LEAK": 0,
+      "OTHER_LEAK": 1,
+      "ratio": 0.9876160990712074,
+      "leak_rate": 0.0,
+      "CP95_one_sided_lower": 0.0,
+      "saved_reading": {
+        "label_cell": "val_argmax",
+        "l_A": 13,
+        "l_B": 13,
+        "label": "identity_sufficient",
+        "n": 397,
+        "matched_k": 323,
+        "mismatched_k": 319,
+        "ratio": 0.9876160990712074,
+        "ratio_bootstrap": {
+          "n": 1000,
+          "low": 0.953076650824148,
+          "high": 1.0195642458100558,
+          "mean": 0.9874087818963652
+        },
+        "leak_k": 0,
+        "leak_rate": 0.0,
+        "leak_cp_lower": 0.0,
+        "control_leak_k": 1,
+        "control_leak_rate": 0.0025188916876574307,
+        "identity_clause": true,
+        "relation_ratio_clause": false,
+        "relation_leak_clause": false,
+        "bootstrap_seed": 70,
+        "bootstrap_n": 1000,
+        "cluster": "source_subject",
+        "cp": "one-sided 95% Clopper-Pearson"
+      }
+    },
+    {
+      "direction": "q15_to_smol",
+      "cell": "i2b",
+      "layers": [
+        23,
+        10
+      ],
+      "n": 325,
+      "MATCHED_HIT": 210,
+      "MISMATCHED_HIT": 205,
+      "MISMATCHED_LEAK": 0,
+      "OTHER_LEAK": 0,
+      "ratio": 0.9761904761904762,
+      "leak_rate": 0.0,
+      "CP95_one_sided_lower": 0.0,
+      "saved_reading": {
+        "label_cell": "i2b",
+        "l_A": 23,
+        "l_B": 10,
+        "label": "identity_sufficient",
+        "n": 325,
+        "matched_k": 210,
+        "mismatched_k": 205,
+        "ratio": 0.9761904761904762,
+        "ratio_bootstrap": {
+          "n": 1000,
+          "low": 0.888888888888889,
+          "high": 1.0694073089883025,
+          "mean": 0.9757076899664666
+        },
+        "leak_k": 0,
+        "leak_rate": 0.0,
+        "leak_cp_lower": 0.0,
+        "control_leak_k": 0,
+        "control_leak_rate": 0.0,
+        "identity_clause": true,
+        "relation_ratio_clause": false,
+        "relation_leak_clause": false,
+        "bootstrap_seed": 70,
+        "bootstrap_n": 1000,
+        "cluster": "source_subject",
+        "cp": "one-sided 95% Clopper-Pearson"
+      }
+    },
+    {
+      "direction": "smol_to_q15",
+      "cell": "i2b",
+      "layers": [
+        13,
+        12
+      ],
+      "n": 325,
+      "MATCHED_HIT": 178,
+      "MISMATCHED_HIT": 173,
+      "MISMATCHED_LEAK": 1,
+      "OTHER_LEAK": 0,
+      "ratio": 0.9719101123595506,
+      "leak_rate": 0.003076923076923077,
+      "CP95_one_sided_lower": 0.0001578130674000687,
+      "saved_reading": {
+        "label_cell": "i2b",
+        "l_A": 13,
+        "l_B": 12,
+        "label": "identity_sufficient",
+        "n": 325,
+        "matched_k": 178,
+        "mismatched_k": 173,
+        "ratio": 0.9719101123595506,
+        "ratio_bootstrap": {
+          "n": 1000,
+          "low": 0.897586499845536,
+          "high": 1.0372859740689135,
+          "mean": 0.9707238957892003
+        },
+        "leak_k": 1,
+        "leak_rate": 0.003076923076923077,
+        "leak_cp_lower": 0.000157813067400067,
+        "control_leak_k": 0,
+        "control_leak_rate": 0.0,
+        "identity_clause": true,
+        "relation_ratio_clause": false,
+        "relation_leak_clause": false,
+        "bootstrap_seed": 70,
+        "bootstrap_n": 1000,
+        "cluster": "source_subject",
+        "cp": "one-sided 95% Clopper-Pearson"
+      }
+    },
+    {
+      "direction": "smol_to_q15",
+      "cell": "val_argmax",
+      "layers": [
+        20,
+        15
+      ],
+      "n": 325,
+      "MATCHED_HIT": 150,
+      "MISMATCHED_HIT": 140,
+      "MISMATCHED_LEAK": 1,
+      "OTHER_LEAK": 0,
+      "ratio": 0.9333333333333333,
+      "leak_rate": 0.003076923076923077,
+      "CP95_one_sided_lower": 0.0001578130674000687,
+      "saved_reading": {
+        "label_cell": "val_argmax",
+        "l_A": 20,
+        "l_B": 15,
+        "label": "identity_sufficient",
+        "n": 325,
+        "matched_k": 150,
+        "mismatched_k": 140,
+        "ratio": 0.9333333333333333,
+        "ratio_bootstrap": {
+          "n": 1000,
+          "low": 0.8333015267175572,
+          "high": 1.0393269485977175,
+          "mean": 0.9313637988267723
+        },
+        "leak_k": 1,
+        "leak_rate": 0.003076923076923077,
+        "leak_cp_lower": 0.000157813067400067,
+        "control_leak_k": 0,
+        "control_leak_rate": 0.0,
+        "identity_clause": true,
+        "relation_ratio_clause": false,
+        "relation_leak_clause": false,
+        "bootstrap_seed": 70,
+        "bootstrap_n": 1000,
+        "cluster": "source_subject",
+        "cp": "one-sided 95% Clopper-Pearson"
+      }
+    }
+  ],
+  "mismatches": [],
+  "part_b_strata": {
+    "counterfact_other": {
+      "n": 28,
+      "DONOR-OTHER-REL_hits": 7,
+      "DONOR-OTHER-REL_rate": 0.25,
+      "comparators": {
+        "FULL": {
+          "hits": 7,
+          "rate": 0.25,
+          "mcnemar": {
+            "n01": 0,
+            "n10": 0,
+            "discordant": 0,
+            "p_two_sided": 1.0
+          }
+        },
+        "BARE-D": {
+          "hits": 7,
+          "rate": 0.25,
+          "mcnemar": {
+            "n01": 2,
+            "n10": 1,
+            "discordant": 3,
+            "p_two_sided": 1.0
+          }
+        },
+        "RAND-DIR": {
+          "hits": 7,
+          "rate": 0.25,
+          "mcnemar": {
+            "n01": 2,
+            "n10": 4,
+            "discordant": 6,
+            "p_two_sided": 0.6875
+          }
+        }
+      }
+    },
+    "template_X_is": {
+      "n": 272,
+      "DONOR-OTHER-REL_hits": 90,
+      "DONOR-OTHER-REL_rate": 0.33088235294117646,
+      "comparators": {
+        "FULL": {
+          "hits": 90,
+          "rate": 0.33088235294117646,
+          "mcnemar": {
+            "n01": 18,
+            "n10": 14,
+            "discordant": 32,
+            "p_two_sided": 0.5966148958541453
+          }
+        },
+        "BARE-D": {
+          "hits": 90,
+          "rate": 0.33088235294117646,
+          "mcnemar": {
+            "n01": 19,
+            "n10": 37,
+            "discordant": 56,
+            "p_two_sided": 0.022241389472860112
+          }
+        },
+        "RAND-DIR": {
+          "hits": 90,
+          "rate": 0.33088235294117646,
+          "mcnemar": {
+            "n01": 17,
+            "n10": 63,
+            "discordant": 80,
+            "p_two_sided": 2.2661405044675457e-07
+          }
+        }
+      }
+    }
+  },
+  "bootstrap_recomputed": true,
+  "bootstrap_blocker": null,
+  "rss_ru_maxrss_bytes": 33325056,
+  "rss_measurement": "resource.getrusage(RUSAGE_SELF).ru_maxrss in this Python process; macOS reports bytes.",
+  "bootstrap_verification": "Round-two independent recomputation from producer trial manifests exactly matches all seven saved source-subject cluster intervals; see results/qc/i6-round2.json."
+}

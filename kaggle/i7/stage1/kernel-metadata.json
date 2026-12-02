@@ -1,0 +1,15 @@
+{
+  "id": "private/i7-stage1-mistral-qwen",
+  "title": "i7-stage1-mistral-qwen",
+  "code_file": "stage1.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

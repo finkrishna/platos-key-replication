@@ -25,5 +25,7 @@ Weights are not in this repository. Runners load these Hugging Face ids at the p
 | `Qwen/Qwen2.5-1.5B-Instruct` | `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` | Apache-2.0 |
 | `Qwen/Qwen3-1.7B` | `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e` | Apache-2.0 |
 | `HuggingFaceTB/SmolLM2-1.7B` | `effd688a12921b4cc83e3312b6feb579f70f9c71` | Apache-2.0 |
+| `mistralai/Mistral-7B-v0.3` | `caa1feb0e54d415e2df31207e5f4e273e33509b1` | Apache-2.0 |
+| `Qwen/Qwen2.5-7B` | `d149729398750b98c0af14eb82c78cfe92750796` | Apache-2.0 |
 
-Qwen3 is only in the earlier I2 runner. The article's results use the Qwen2.5 and SmolLM2 revisions.
+Qwen3 is only in the earlier I2 runner. Findings 1–4 use the Qwen2.5 and SmolLM2 revisions above. Finding 5 uses Mistral-7B-v0.3 and Qwen2.5-7B. The Mistral model card lists Apache-2.0, and the notebook downloads that revision with no token.

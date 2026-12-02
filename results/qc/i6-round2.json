@@ -1,0 +1,1779 @@
+{
+  "samples": [
+    {
+      "trial": 293,
+      "source": "Indonesia",
+      "target": "France",
+      "relation_s": "country_central_bank",
+      "relation_t": "country_exchange_city",
+      "matched_id": "country_exchange_city:indonesia",
+      "mismatched_id": "country_central_bank:indonesia",
+      "matched_subject": "Indonesia",
+      "mismatched_subject": "Indonesia",
+      "matched_answer": 63033,
+      "mismatched_answer": 8547,
+      "matched_pos": 6,
+      "mismatched_pos": 5,
+      "matched_tokens": [
+        198,
+        785,
+        1887,
+        5591,
+        9289,
+        315,
+        23968,
+        374,
+        304
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        8622,
+        6073,
+        315,
+        23968,
+        374,
+        279
+      ],
+      "target_pos": 6,
+      "target_tokens": [
+        198,
+        504,
+        1085,
+        6132,
+        5487,
+        282,
+        4649,
+        314,
+        281
+      ],
+      "matched_decoded_prompt": "\nThe main stock exchange of Indonesia is in",
+      "matched_subject_token_positions": [
+        6
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Indonesia",
+      "mismatched_decoded_prompt": "\nThe central bank of Indonesia is the",
+      "mismatched_subject_token_positions": [
+        5
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Indonesia",
+      "target_decoded_prompt": "\nThe main stock exchange of France is in",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        6
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "\u0120France"
+    },
+    {
+      "trial": 41,
+      "source": "Nigeria",
+      "target": "Morocco",
+      "relation_s": "country_exchange_city",
+      "relation_t": "country_capital",
+      "matched_id": "country_capital:nigeria",
+      "mismatched_id": "country_exchange_city:nigeria",
+      "matched_subject": "Nigeria",
+      "mismatched_subject": "Nigeria",
+      "matched_answer": 30129,
+      "mismatched_answer": 75996,
+      "matched_pos": 4,
+      "mismatched_pos": 6,
+      "matched_tokens": [
+        198,
+        785,
+        6722,
+        315,
+        28158,
+        374
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        1887,
+        5591,
+        9289,
+        315,
+        28158,
+        374,
+        304
+      ],
+      "target_pos": 4,
+      "target_tokens": [
+        198,
+        504,
+        3575,
+        282,
+        23513,
+        314
+      ],
+      "matched_decoded_prompt": "\nThe capital of Nigeria is",
+      "matched_subject_token_positions": [
+        4
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Nigeria",
+      "mismatched_decoded_prompt": "\nThe main stock exchange of Nigeria is in",
+      "mismatched_subject_token_positions": [
+        6
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Nigeria",
+      "target_decoded_prompt": "\nThe capital of Morocco is",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        4
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "\u0120Morocco"
+    },
+    {
+      "trial": 248,
+      "source": "Morocco",
+      "target": "Seychelles",
+      "relation_s": "country_exchange_city",
+      "relation_t": "country_central_bank",
+      "matched_id": "country_central_bank:morocco",
+      "mismatched_id": "country_exchange_city:morocco",
+      "matched_subject": "Morocco",
+      "mismatched_subject": "Morocco",
+      "matched_answer": 8547,
+      "mismatched_answer": 11054,
+      "matched_pos": 5,
+      "mismatched_pos": 6,
+      "matched_tokens": [
+        198,
+        785,
+        8622,
+        6073,
+        315,
+        58130,
+        374,
+        279
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        1887,
+        5591,
+        9289,
+        315,
+        58130,
+        374,
+        304
+      ],
+      "target_pos": 8,
+      "target_tokens": [
+        198,
+        504,
+        3466,
+        5461,
+        282,
+        260,
+        44522,
+        25722,
+        735,
+        314,
+        260
+      ],
+      "matched_decoded_prompt": "\nThe central bank of Morocco is the",
+      "matched_subject_token_positions": [
+        5
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Morocco",
+      "mismatched_decoded_prompt": "\nThe main stock exchange of Morocco is in",
+      "mismatched_subject_token_positions": [
+        6
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Morocco",
+      "target_decoded_prompt": "\nThe central bank of the Seychelles is the",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        6,
+        7,
+        8
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "les"
+    },
+    {
+      "trial": 133,
+      "source": "Ecuador",
+      "target": "Nauru",
+      "relation_s": "country_central_bank",
+      "relation_t": "country_currency",
+      "matched_id": "country_currency:ecuador",
+      "mismatched_id": "country_central_bank:ecuador",
+      "matched_subject": "Ecuador",
+      "mismatched_subject": "Ecuador",
+      "matched_answer": 2274,
+      "mismatched_answer": 10684,
+      "matched_pos": 4,
+      "mismatched_pos": 5,
+      "matched_tokens": [
+        198,
+        785,
+        11413,
+        315,
+        53991,
+        374,
+        279
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        8622,
+        6073,
+        315,
+        53991,
+        374,
+        279
+      ],
+      "target_pos": 6,
+      "target_tokens": [
+        198,
+        504,
+        9850,
+        282,
+        442,
+        4227,
+        101,
+        314,
+        260
+      ],
+      "matched_decoded_prompt": "\nThe currency of Ecuador is the",
+      "matched_subject_token_positions": [
+        4
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Ecuador",
+      "mismatched_decoded_prompt": "\nThe central bank of Ecuador is the",
+      "mismatched_subject_token_positions": [
+        5
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Ecuador",
+      "target_decoded_prompt": "\nThe currency of Nauru is the",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        4,
+        5,
+        6
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "u"
+    },
+    {
+      "trial": 18,
+      "source": "South Sudan",
+      "target": "Finland",
+      "relation_s": "country_currency",
+      "relation_t": "country_capital",
+      "matched_id": "country_capital:south-sudan",
+      "mismatched_id": "country_currency:south-sudan",
+      "matched_subject": "South Sudan",
+      "mismatched_subject": "South Sudan",
+      "matched_answer": 619,
+      "mismatched_answer": 4882,
+      "matched_pos": 5,
+      "mismatched_pos": 5,
+      "matched_tokens": [
+        198,
+        785,
+        6722,
+        315,
+        4882,
+        42454,
+        374
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        11413,
+        315,
+        4882,
+        42454,
+        374,
+        279
+      ],
+      "target_pos": 4,
+      "target_tokens": [
+        198,
+        504,
+        3575,
+        282,
+        17446,
+        314
+      ],
+      "matched_decoded_prompt": "\nThe capital of South Sudan is",
+      "matched_subject_token_positions": [
+        4,
+        5
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Sudan",
+      "mismatched_decoded_prompt": "\nThe currency of South Sudan is the",
+      "mismatched_subject_token_positions": [
+        4,
+        5
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Sudan",
+      "target_decoded_prompt": "\nThe capital of Finland is",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        4
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "\u0120Finland"
+    },
+    {
+      "trial": 0,
+      "source": "Norway",
+      "target": "Oman",
+      "relation_s": "country_currency",
+      "relation_t": "country_capital",
+      "matched_id": "country_capital:norway",
+      "mismatched_id": "country_currency:norway",
+      "matched_subject": "Norway",
+      "mismatched_subject": "Norway",
+      "matched_answer": 57858,
+      "mismatched_answer": 44621,
+      "matched_pos": 4,
+      "mismatched_pos": 4,
+      "matched_tokens": [
+        198,
+        785,
+        6722,
+        315,
+        31503,
+        374
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        11413,
+        315,
+        31503,
+        374,
+        279
+      ],
+      "target_pos": 4,
+      "target_tokens": [
+        198,
+        504,
+        3575,
+        282,
+        37903,
+        314
+      ],
+      "matched_decoded_prompt": "\nThe capital of Norway is",
+      "matched_subject_token_positions": [
+        4
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Norway",
+      "mismatched_decoded_prompt": "\nThe currency of Norway is the",
+      "mismatched_subject_token_positions": [
+        4
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Norway",
+      "target_decoded_prompt": "\nThe capital of Oman is",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        4
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "\u0120Oman"
+    },
+    {
+      "trial": 74,
+      "source": "Nigeria",
+      "target": "Czech Republic",
+      "relation_s": "country_exchange_city",
+      "relation_t": "country_capital",
+      "matched_id": "country_capital:nigeria",
+      "mismatched_id": "country_exchange_city:nigeria",
+      "matched_subject": "Nigeria",
+      "mismatched_subject": "Nigeria",
+      "matched_answer": 30129,
+      "mismatched_answer": 75996,
+      "matched_pos": 4,
+      "mismatched_pos": 6,
+      "matched_tokens": [
+        198,
+        785,
+        6722,
+        315,
+        28158,
+        374
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        1887,
+        5591,
+        9289,
+        315,
+        28158,
+        374,
+        304
+      ],
+      "target_pos": 6,
+      "target_tokens": [
+        198,
+        504,
+        3575,
+        282,
+        260,
+        15633,
+        5261,
+        314
+      ],
+      "matched_decoded_prompt": "\nThe capital of Nigeria is",
+      "matched_subject_token_positions": [
+        4
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Nigeria",
+      "mismatched_decoded_prompt": "\nThe main stock exchange of Nigeria is in",
+      "mismatched_subject_token_positions": [
+        6
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Nigeria",
+      "target_decoded_prompt": "\nThe capital of the Czech Republic is",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        5,
+        6
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "\u0120Republic"
+    },
+    {
+      "trial": 300,
+      "source": "Morocco",
+      "target": "Pakistan",
+      "relation_s": "country_capital",
+      "relation_t": "country_exchange_city",
+      "matched_id": "country_exchange_city:morocco",
+      "mismatched_id": "country_capital:morocco",
+      "matched_subject": "Morocco",
+      "mismatched_subject": "Morocco",
+      "matched_answer": 11054,
+      "mismatched_answer": 35724,
+      "matched_pos": 6,
+      "mismatched_pos": 4,
+      "matched_tokens": [
+        198,
+        785,
+        1887,
+        5591,
+        9289,
+        315,
+        58130,
+        374,
+        304
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        6722,
+        315,
+        58130,
+        374
+      ],
+      "target_pos": 6,
+      "target_tokens": [
+        198,
+        504,
+        1085,
+        6132,
+        5487,
+        282,
+        8841,
+        314,
+        281
+      ],
+      "matched_decoded_prompt": "\nThe main stock exchange of Morocco is in",
+      "matched_subject_token_positions": [
+        6
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Morocco",
+      "mismatched_decoded_prompt": "\nThe capital of Morocco is",
+      "mismatched_subject_token_positions": [
+        4
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Morocco",
+      "target_decoded_prompt": "\nThe main stock exchange of Pakistan is in",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        6
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "\u0120Pakistan"
+    },
+    {
+      "trial": 240,
+      "source": "Czech Republic",
+      "target": "Suriname",
+      "relation_s": "country_capital",
+      "relation_t": "country_central_bank",
+      "matched_id": "country_central_bank:czech-republic",
+      "mismatched_id": "country_capital:czech-republic",
+      "matched_subject": "Czech Republic",
+      "mismatched_subject": "Czech Republic",
+      "matched_answer": 33150,
+      "mismatched_answer": 67289,
+      "matched_pos": 7,
+      "mismatched_pos": 6,
+      "matched_tokens": [
+        198,
+        785,
+        8622,
+        6073,
+        315,
+        279,
+        33150,
+        5429,
+        374,
+        279
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        6722,
+        315,
+        279,
+        33150,
+        5429,
+        374
+      ],
+      "target_pos": 7,
+      "target_tokens": [
+        198,
+        504,
+        3466,
+        5461,
+        282,
+        4630,
+        254,
+        513,
+        314,
+        260
+      ],
+      "matched_decoded_prompt": "\nThe central bank of the Czech Republic is the",
+      "matched_subject_token_positions": [
+        6,
+        7
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Republic",
+      "mismatched_decoded_prompt": "\nThe capital of the Czech Republic is",
+      "mismatched_subject_token_positions": [
+        5,
+        6
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Republic",
+      "target_decoded_prompt": "\nThe central bank of Suriname is the",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        5,
+        6,
+        7
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "ame"
+    },
+    {
+      "trial": 191,
+      "source": "Morocco",
+      "target": "Belize",
+      "relation_s": "country_exchange_city",
+      "relation_t": "country_central_bank",
+      "matched_id": "country_central_bank:morocco",
+      "mismatched_id": "country_exchange_city:morocco",
+      "matched_subject": "Morocco",
+      "mismatched_subject": "Morocco",
+      "matched_answer": 8547,
+      "mismatched_answer": 11054,
+      "matched_pos": 5,
+      "mismatched_pos": 6,
+      "matched_tokens": [
+        198,
+        785,
+        8622,
+        6073,
+        315,
+        58130,
+        374,
+        279
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        1887,
+        5591,
+        9289,
+        315,
+        58130,
+        374,
+        304
+      ],
+      "target_pos": 5,
+      "target_tokens": [
+        198,
+        504,
+        3466,
+        5461,
+        282,
+        34899,
+        314,
+        260
+      ],
+      "matched_decoded_prompt": "\nThe central bank of Morocco is the",
+      "matched_subject_token_positions": [
+        5
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Morocco",
+      "mismatched_decoded_prompt": "\nThe main stock exchange of Morocco is in",
+      "mismatched_subject_token_positions": [
+        6
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Morocco",
+      "target_decoded_prompt": "\nThe central bank of Belize is the",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        5
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "\u0120Belize"
+    },
+    {
+      "trial": 163,
+      "source": "Ecuador",
+      "target": "Suriname",
+      "relation_s": "country_central_bank",
+      "relation_t": "country_currency",
+      "matched_id": "country_currency:ecuador",
+      "mismatched_id": "country_central_bank:ecuador",
+      "matched_subject": "Ecuador",
+      "mismatched_subject": "Ecuador",
+      "matched_answer": 2274,
+      "mismatched_answer": 10684,
+      "matched_pos": 4,
+      "mismatched_pos": 5,
+      "matched_tokens": [
+        198,
+        785,
+        11413,
+        315,
+        53991,
+        374,
+        279
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        8622,
+        6073,
+        315,
+        53991,
+        374,
+        279
+      ],
+      "target_pos": 6,
+      "target_tokens": [
+        198,
+        504,
+        9850,
+        282,
+        4630,
+        254,
+        513,
+        314,
+        260
+      ],
+      "matched_decoded_prompt": "\nThe currency of Ecuador is the",
+      "matched_subject_token_positions": [
+        4
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Ecuador",
+      "mismatched_decoded_prompt": "\nThe central bank of Ecuador is the",
+      "mismatched_subject_token_positions": [
+        5
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Ecuador",
+      "target_decoded_prompt": "\nThe currency of Suriname is the",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        4,
+        5,
+        6
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "ame"
+    },
+    {
+      "trial": 11,
+      "source": "Nigeria",
+      "target": "Japan",
+      "relation_s": "country_exchange_city",
+      "relation_t": "country_capital",
+      "matched_id": "country_capital:nigeria",
+      "mismatched_id": "country_exchange_city:nigeria",
+      "matched_subject": "Nigeria",
+      "mismatched_subject": "Nigeria",
+      "matched_answer": 30129,
+      "mismatched_answer": 75996,
+      "matched_pos": 4,
+      "mismatched_pos": 6,
+      "matched_tokens": [
+        198,
+        785,
+        6722,
+        315,
+        28158,
+        374
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        1887,
+        5591,
+        9289,
+        315,
+        28158,
+        374,
+        304
+      ],
+      "target_pos": 4,
+      "target_tokens": [
+        198,
+        504,
+        3575,
+        282,
+        3085,
+        314
+      ],
+      "matched_decoded_prompt": "\nThe capital of Nigeria is",
+      "matched_subject_token_positions": [
+        4
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Nigeria",
+      "mismatched_decoded_prompt": "\nThe main stock exchange of Nigeria is in",
+      "mismatched_subject_token_positions": [
+        6
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Nigeria",
+      "target_decoded_prompt": "\nThe capital of Japan is",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        4
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "\u0120Japan"
+    },
+    {
+      "trial": 139,
+      "source": "Ecuador",
+      "target": "Morocco",
+      "relation_s": "country_central_bank",
+      "relation_t": "country_currency",
+      "matched_id": "country_currency:ecuador",
+      "mismatched_id": "country_central_bank:ecuador",
+      "matched_subject": "Ecuador",
+      "mismatched_subject": "Ecuador",
+      "matched_answer": 2274,
+      "mismatched_answer": 10684,
+      "matched_pos": 4,
+      "mismatched_pos": 5,
+      "matched_tokens": [
+        198,
+        785,
+        11413,
+        315,
+        53991,
+        374,
+        279
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        8622,
+        6073,
+        315,
+        53991,
+        374,
+        279
+      ],
+      "target_pos": 4,
+      "target_tokens": [
+        198,
+        504,
+        9850,
+        282,
+        23513,
+        314,
+        260
+      ],
+      "matched_decoded_prompt": "\nThe currency of Ecuador is the",
+      "matched_subject_token_positions": [
+        4
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Ecuador",
+      "mismatched_decoded_prompt": "\nThe central bank of Ecuador is the",
+      "mismatched_subject_token_positions": [
+        5
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Ecuador",
+      "target_decoded_prompt": "\nThe currency of Morocco is the",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        4
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "\u0120Morocco"
+    },
+    {
+      "trial": 250,
+      "source": "Ecuador",
+      "target": "Botswana",
+      "relation_s": "country_currency",
+      "relation_t": "country_central_bank",
+      "matched_id": "country_central_bank:ecuador",
+      "mismatched_id": "country_currency:ecuador",
+      "matched_subject": "Ecuador",
+      "mismatched_subject": "Ecuador",
+      "matched_answer": 10684,
+      "mismatched_answer": 2274,
+      "matched_pos": 5,
+      "mismatched_pos": 4,
+      "matched_tokens": [
+        198,
+        785,
+        8622,
+        6073,
+        315,
+        53991,
+        374,
+        279
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        11413,
+        315,
+        53991,
+        374,
+        279
+      ],
+      "target_pos": 5,
+      "target_tokens": [
+        198,
+        504,
+        3466,
+        5461,
+        282,
+        35979,
+        314,
+        260
+      ],
+      "matched_decoded_prompt": "\nThe central bank of Ecuador is the",
+      "matched_subject_token_positions": [
+        5
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Ecuador",
+      "mismatched_decoded_prompt": "\nThe currency of Ecuador is the",
+      "mismatched_subject_token_positions": [
+        4
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Ecuador",
+      "target_decoded_prompt": "\nThe central bank of Botswana is the",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        5
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "\u0120Botswana"
+    },
+    {
+      "trial": 101,
+      "source": "Morocco",
+      "target": "Ecuador",
+      "relation_s": "country_exchange_city",
+      "relation_t": "country_capital",
+      "matched_id": "country_capital:morocco",
+      "mismatched_id": "country_exchange_city:morocco",
+      "matched_subject": "Morocco",
+      "mismatched_subject": "Morocco",
+      "matched_answer": 35724,
+      "mismatched_answer": 11054,
+      "matched_pos": 4,
+      "mismatched_pos": 6,
+      "matched_tokens": [
+        198,
+        785,
+        6722,
+        315,
+        58130,
+        374
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        1887,
+        5591,
+        9289,
+        315,
+        58130,
+        374,
+        304
+      ],
+      "target_pos": 4,
+      "target_tokens": [
+        198,
+        504,
+        3575,
+        282,
+        25935,
+        314
+      ],
+      "matched_decoded_prompt": "\nThe capital of Morocco is",
+      "matched_subject_token_positions": [
+        4
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Morocco",
+      "mismatched_decoded_prompt": "\nThe main stock exchange of Morocco is in",
+      "mismatched_subject_token_positions": [
+        6
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Morocco",
+      "target_decoded_prompt": "\nThe capital of Ecuador is",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        4
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "\u0120Ecuador"
+    },
+    {
+      "trial": 211,
+      "source": "Seychelles",
+      "target": "Ghana",
+      "relation_s": "country_currency",
+      "relation_t": "country_central_bank",
+      "matched_id": "country_central_bank:seychelles",
+      "mismatched_id": "country_currency:seychelles",
+      "matched_subject": "Seychelles",
+      "mismatched_subject": "Seychelles",
+      "matched_answer": 10684,
+      "mismatched_answer": 57880,
+      "matched_pos": 8,
+      "mismatched_pos": 7,
+      "matched_tokens": [
+        198,
+        785,
+        8622,
+        6073,
+        315,
+        279,
+        57880,
+        331,
+        36807,
+        374,
+        279
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        11413,
+        315,
+        279,
+        57880,
+        331,
+        36807,
+        374,
+        279
+      ],
+      "target_pos": 5,
+      "target_tokens": [
+        198,
+        504,
+        3466,
+        5461,
+        282,
+        19143,
+        314,
+        260
+      ],
+      "matched_decoded_prompt": "\nThe central bank of the Seychelles is the",
+      "matched_subject_token_positions": [
+        6,
+        7,
+        8
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "elles",
+      "mismatched_decoded_prompt": "\nThe currency of the Seychelles is the",
+      "mismatched_subject_token_positions": [
+        5,
+        6,
+        7
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "elles",
+      "target_decoded_prompt": "\nThe central bank of Ghana is the",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        5
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "\u0120Ghana"
+    },
+    {
+      "trial": 275,
+      "source": "Czech Republic",
+      "target": "Japan",
+      "relation_s": "country_central_bank",
+      "relation_t": "country_exchange_city",
+      "matched_id": "country_exchange_city:czech-republic",
+      "mismatched_id": "country_central_bank:czech-republic",
+      "matched_subject": "Czech Republic",
+      "mismatched_subject": "Czech Republic",
+      "matched_answer": 67289,
+      "mismatched_answer": 33150,
+      "matched_pos": 8,
+      "mismatched_pos": 7,
+      "matched_tokens": [
+        198,
+        785,
+        1887,
+        5591,
+        9289,
+        315,
+        279,
+        33150,
+        5429,
+        374,
+        304
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        8622,
+        6073,
+        315,
+        279,
+        33150,
+        5429,
+        374,
+        279
+      ],
+      "target_pos": 6,
+      "target_tokens": [
+        198,
+        504,
+        1085,
+        6132,
+        5487,
+        282,
+        3085,
+        314,
+        281
+      ],
+      "matched_decoded_prompt": "\nThe main stock exchange of the Czech Republic is in",
+      "matched_subject_token_positions": [
+        7,
+        8
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Republic",
+      "mismatched_decoded_prompt": "\nThe central bank of the Czech Republic is the",
+      "mismatched_subject_token_positions": [
+        6,
+        7
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Republic",
+      "target_decoded_prompt": "\nThe main stock exchange of Japan is in",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        6
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "\u0120Japan"
+    },
+    {
+      "trial": 276,
+      "source": "Morocco",
+      "target": "Finland",
+      "relation_s": "country_capital",
+      "relation_t": "country_exchange_city",
+      "matched_id": "country_exchange_city:morocco",
+      "mismatched_id": "country_capital:morocco",
+      "matched_subject": "Morocco",
+      "mismatched_subject": "Morocco",
+      "matched_answer": 11054,
+      "mismatched_answer": 35724,
+      "matched_pos": 6,
+      "mismatched_pos": 4,
+      "matched_tokens": [
+        198,
+        785,
+        1887,
+        5591,
+        9289,
+        315,
+        58130,
+        374,
+        304
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        6722,
+        315,
+        58130,
+        374
+      ],
+      "target_pos": 6,
+      "target_tokens": [
+        198,
+        504,
+        1085,
+        6132,
+        5487,
+        282,
+        17446,
+        314,
+        281
+      ],
+      "matched_decoded_prompt": "\nThe main stock exchange of Morocco is in",
+      "matched_subject_token_positions": [
+        6
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Morocco",
+      "mismatched_decoded_prompt": "\nThe capital of Morocco is",
+      "mismatched_subject_token_positions": [
+        4
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Morocco",
+      "target_decoded_prompt": "\nThe main stock exchange of Finland is in",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        6
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "\u0120Finland"
+    },
+    {
+      "trial": 48,
+      "source": "South Sudan",
+      "target": "Honduras",
+      "relation_s": "country_currency",
+      "relation_t": "country_capital",
+      "matched_id": "country_capital:south-sudan",
+      "mismatched_id": "country_currency:south-sudan",
+      "matched_subject": "South Sudan",
+      "mismatched_subject": "South Sudan",
+      "matched_answer": 619,
+      "mismatched_answer": 4882,
+      "matched_pos": 5,
+      "mismatched_pos": 5,
+      "matched_tokens": [
+        198,
+        785,
+        6722,
+        315,
+        4882,
+        42454,
+        374
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        11413,
+        315,
+        4882,
+        42454,
+        374,
+        279
+      ],
+      "target_pos": 4,
+      "target_tokens": [
+        198,
+        504,
+        3575,
+        282,
+        33586,
+        314
+      ],
+      "matched_decoded_prompt": "\nThe capital of South Sudan is",
+      "matched_subject_token_positions": [
+        4,
+        5
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Sudan",
+      "mismatched_decoded_prompt": "\nThe currency of South Sudan is the",
+      "mismatched_subject_token_positions": [
+        4,
+        5
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Sudan",
+      "target_decoded_prompt": "\nThe capital of Honduras is",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        4
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "\u0120Honduras"
+    },
+    {
+      "trial": 98,
+      "source": "Morocco",
+      "target": "Ghana",
+      "relation_s": "country_exchange_city",
+      "relation_t": "country_capital",
+      "matched_id": "country_capital:morocco",
+      "mismatched_id": "country_exchange_city:morocco",
+      "matched_subject": "Morocco",
+      "mismatched_subject": "Morocco",
+      "matched_answer": 35724,
+      "mismatched_answer": 11054,
+      "matched_pos": 4,
+      "mismatched_pos": 6,
+      "matched_tokens": [
+        198,
+        785,
+        6722,
+        315,
+        58130,
+        374
+      ],
+      "mismatched_tokens": [
+        198,
+        785,
+        1887,
+        5591,
+        9289,
+        315,
+        58130,
+        374,
+        304
+      ],
+      "target_pos": 4,
+      "target_tokens": [
+        198,
+        504,
+        3575,
+        282,
+        19143,
+        314
+      ],
+      "matched_decoded_prompt": "\nThe capital of Morocco is",
+      "matched_subject_token_positions": [
+        4
+      ],
+      "matched_position_verified": true,
+      "matched_patched_token": "\u0120Morocco",
+      "mismatched_decoded_prompt": "\nThe main stock exchange of Morocco is in",
+      "mismatched_subject_token_positions": [
+        6
+      ],
+      "mismatched_position_verified": true,
+      "mismatched_patched_token": "\u0120Morocco",
+      "target_decoded_prompt": "\nThe capital of Ghana is",
+      "sink_newline_prefix_token_id": 198,
+      "sink_prefix_text": "\n",
+      "target_subject_token_positions": [
+        4
+      ],
+      "target_sink_prefix_token_id": 198,
+      "target_sink_prefix_text": "\n",
+      "target_position_verified": true,
+      "target_patched_token": "\u0120Ghana"
+    }
+  ],
+  "geometry": {
+    "n": 20,
+    "mean_cosine_L23": 0.928238359355821,
+    "mean_norm_ratio_L23": 1.0035400390625,
+    "n_all_trials": 325,
+    "mean_cosine_L23_all_trials": 0.9185576576914881,
+    "mean_norm_ratio_L23_all_trials": 1.0054912020961595,
+    "identical_tensor_pairs": 0
+  },
+  "bootstraps": [
+    {
+      "cell": "i2b",
+      "layers": [
+        23,
+        10
+      ],
+      "bootstrap": {
+        "n": 1000,
+        "low": 0.888888888888889,
+        "high": 1.0694073089883025,
+        "mean": 0.9757076899664666
+      },
+      "saved": {
+        "n": 1000,
+        "low": 0.888888888888889,
+        "high": 1.0694073089883025,
+        "mean": 0.9757076899664666
+      }
+    }
+  ],
+  "rerun": {
+    "MATCHED": {
+      "kappa": 1.0,
+      "exact_prediction_agreement": 1.0,
+      "producer_hit_count": 210,
+      "rerun_hit_count": 210
+    },
+    "MISMATCHED": {
+      "kappa": 0.9867428105241688,
+      "exact_prediction_agreement": 0.9938461538461538,
+      "producer_hit_count": 205,
+      "rerun_hit_count": 207
+    }
+  },
+  "part_b_state_shape": [
+    300,
+    16,
+    2048
+  ],
+  "part_b_layers": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "rss_ru_maxrss": 6991003648,
+  "part_b_compare": {
+    "fallback_n": 272,
+    "compared_subjects": 3,
+    "missing": 269,
+    "layers": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "pairs": 48,
+    "exact_fp16_equal_fraction": 0.0,
+    "mean_l2_diff": 144.77412132172006,
+    "mean_cosine": 0.9016300779802894,
+    "mean_norm_ratio_donor_over_bare": 1.1418320862381701,
+    "rss_ru_maxrss": 746602496,
+    "compared_subject_names": [
+      "see cache alignment caveat: only subject overlap rows were usable"
+    ]
+  },
+  "sampled_position_verification": {
+    "source_matched": true,
+    "source_mismatched": true,
+    "target": true,
+    "both_prompt_sides_sink_newline": true
+  },
+  "part_b_compare_full": {
+    "fallback_n": 272,
+    "subject_states_computed": 272,
+    "layers": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "per_layer": {
+      "4": {
+        "mean_cosine": 0.9370537157427739,
+        "mean_l2_diff": 43.25763222294288,
+        "mean_norm_ratio_donor_over_bare": 1.1754095990006117,
+        "exact_equal": 0,
+        "n": 272
+      },
+      "5": {
+        "mean_cosine": 0.9307290835034647,
+        "mean_l2_diff": 50.974099870082426,
+        "mean_norm_ratio_donor_over_bare": 1.1759880363266244,
+        "exact_equal": 0,
+        "n": 272
+      },
+      "6": {
+        "mean_cosine": 0.932042712003342,
+        "mean_l2_diff": 60.07219669631498,
+        "mean_norm_ratio_donor_over_bare": 1.1752184842167825,
+        "exact_equal": 0,
+        "n": 272
+      },
+      "7": {
+        "mean_cosine": 0.9222704624736099,
+        "mean_l2_diff": 65.14676449236289,
+        "mean_norm_ratio_donor_over_bare": 1.1108757117703154,
+        "exact_equal": 0,
+        "n": 272
+      },
+      "8": {
+        "mean_cosine": 0.9250187341071479,
+        "mean_l2_diff": 68.64983698163044,
+        "mean_norm_ratio_donor_over_bare": 1.0807984160827386,
+        "exact_equal": 0,
+        "n": 272
+      },
+      "9": {
+        "mean_cosine": 0.9310264867020804,
+        "mean_l2_diff": 76.49951200348005,
+        "mean_norm_ratio_donor_over_bare": 1.0514918073281199,
+        "exact_equal": 0,
+        "n": 272
+      },
+      "10": {
+        "mean_cosine": 0.9330313666735366,
+        "mean_l2_diff": 82.46180306841747,
+        "mean_norm_ratio_donor_over_bare": 1.0499639431943681,
+        "exact_equal": 0,
+        "n": 272
+      },
+      "11": {
+        "mean_cosine": 0.9367847999584642,
+        "mean_l2_diff": 87.19687000757182,
+        "mean_norm_ratio_donor_over_bare": 1.0505058121789945,
+        "exact_equal": 0,
+        "n": 272
+      },
+      "12": {
+        "mean_cosine": 0.9376332075243854,
+        "mean_l2_diff": 89.31467023964183,
+        "mean_norm_ratio_donor_over_bare": 1.0407217442217118,
+        "exact_equal": 0,
+        "n": 272
+      },
+      "13": {
+        "mean_cosine": 0.9424234570771569,
+        "mean_l2_diff": 94.86596962135364,
+        "mean_norm_ratio_donor_over_bare": 1.032612514279086,
+        "exact_equal": 0,
+        "n": 272
+      },
+      "14": {
+        "mean_cosine": 0.9488172274649722,
+        "mean_l2_diff": 100.80695901857904,
+        "mean_norm_ratio_donor_over_bare": 1.0360924858518945,
+        "exact_equal": 0,
+        "n": 272
+      },
+      "15": {
+        "mean_cosine": 0.9530246154839197,
+        "mean_l2_diff": 109.66064976404202,
+        "mean_norm_ratio_donor_over_bare": 1.0330236004875082,
+        "exact_equal": 0,
+        "n": 272
+      },
+      "16": {
+        "mean_cosine": 0.9508057784482932,
+        "mean_l2_diff": 124.55781828842501,
+        "mean_norm_ratio_donor_over_bare": 1.0277103295772354,
+        "exact_equal": 0,
+        "n": 272
+      },
+      "17": {
+        "mean_cosine": 0.9540585714001637,
+        "mean_l2_diff": 149.42093844541415,
+        "mean_norm_ratio_donor_over_bare": 1.0177422339507358,
+        "exact_equal": 0,
+        "n": 272
+      },
+      "18": {
+        "mean_cosine": 0.9544045374766857,
+        "mean_l2_diff": 175.35196345706026,
+        "mean_norm_ratio_donor_over_bare": 1.017024417801784,
+        "exact_equal": 0,
+        "n": 272
+      },
+      "19": {
+        "mean_cosine": 0.9542872450926074,
+        "mean_l2_diff": 223.72324942588807,
+        "mean_norm_ratio_donor_over_bare": 1.0122831586015137,
+        "exact_equal": 0,
+        "n": 272
+      }
+    },
+    "overall": {
+      "mean_cosine": 0.9402132500707877,
+      "mean_l2_diff": 100.12255835020042,
+      "mean_norm_ratio_donor_over_bare": 1.0679663934293766,
+      "exact_equal": 0,
+      "compared": 4352
+    },
+    "rss_ru_maxrss": 7182925824
+  },
+  "all_bootstraps": [
+    {
+      "direction": "within_q15",
+      "cell": "i2b",
+      "layers": [
+        12,
+        12
+      ],
+      "recomputed": {
+        "n": 1000,
+        "low": 0.9327427079969864,
+        "high": 1.0221867158671585,
+        "mean": 0.9754463108437221
+      },
+      "saved": {
+        "n": 1000,
+        "low": 0.9327427079969864,
+        "high": 1.0221867158671585,
+        "mean": 0.9754463108437221
+      },
+      "matches_saved": true
+    },
+    {
+      "direction": "within_q15",
+      "cell": "val_argmax",
+      "layers": [
+        8,
+        8
+      ],
+      "recomputed": {
+        "n": 1000,
+        "low": 0.9620223025919229,
+        "high": 1.0255762264636659,
+        "mean": 0.9902511278097627
+      },
+      "saved": {
+        "n": 1000,
+        "low": 0.9620223025919229,
+        "high": 1.0255762264636659,
+        "mean": 0.9902511278097627
+      },
+      "matches_saved": true
+    },
+    {
+      "direction": "within_smol",
+      "cell": "i2b",
+      "layers": [
+        10,
+        10
+      ],
+      "recomputed": {
+        "n": 1000,
+        "low": 0.9527998684525233,
+        "high": 1.0,
+        "mean": 0.9788374300055074
+      },
+      "saved": {
+        "n": 1000,
+        "low": 0.9527998684525233,
+        "high": 1.0,
+        "mean": 0.9788374300055074
+      },
+      "matches_saved": true
+    },
+    {
+      "direction": "within_smol",
+      "cell": "val_argmax",
+      "layers": [
+        13,
+        13
+      ],
+      "recomputed": {
+        "n": 1000,
+        "low": 0.953076650824148,
+        "high": 1.0195642458100558,
+        "mean": 0.9874087818963652
+      },
+      "saved": {
+        "n": 1000,
+        "low": 0.953076650824148,
+        "high": 1.0195642458100558,
+        "mean": 0.9874087818963652
+      },
+      "matches_saved": true
+    },
+    {
+      "direction": "q15_to_smol",
+      "cell": "i2b",
+      "layers": [
+        23,
+        10
+      ],
+      "recomputed": {
+        "n": 1000,
+        "low": 0.888888888888889,
+        "high": 1.0694073089883025,
+        "mean": 0.9757076899664666
+      },
+      "saved": {
+        "n": 1000,
+        "low": 0.888888888888889,
+        "high": 1.0694073089883025,
+        "mean": 0.9757076899664666
+      },
+      "matches_saved": true
+    },
+    {
+      "direction": "smol_to_q15",
+      "cell": "i2b",
+      "layers": [
+        13,
+        12
+      ],
+      "recomputed": {
+        "n": 1000,
+        "low": 0.897586499845536,
+        "high": 1.0372859740689135,
+        "mean": 0.9707238957892003
+      },
+      "saved": {
+        "n": 1000,
+        "low": 0.897586499845536,
+        "high": 1.0372859740689135,
+        "mean": 0.9707238957892003
+      },
+      "matches_saved": true
+    },
+    {
+      "direction": "smol_to_q15",
+      "cell": "val_argmax",
+      "layers": [
+        20,
+        15
+      ],
+      "recomputed": {
+        "n": 1000,
+        "low": 0.8333015267175572,
+        "high": 1.0393269485977175,
+        "mean": 0.9313637988267723
+      },
+      "saved": {
+        "n": 1000,
+        "low": 0.8333015267175572,
+        "high": 1.0393269485977175,
+        "mean": 0.9313637988267723
+      },
+      "matches_saved": true
+    }
+  ]
+}

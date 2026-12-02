@@ -1,0 +1,226 @@
+{
+  "status": "DRY_RUN_COMPLETE",
+  "direction": "mistral_to_qwen",
+  "lambda": 0.5,
+  "beta": 0.8,
+  "source_model": "Qwen/Qwen2.5-0.5B@060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "recipient_model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+  "counts": {
+    "fit": 20,
+    "bg": 10,
+    "test": 5,
+    "preserve": 5
+  },
+  "layer_band_count": 15,
+  "source_layer_band": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "recipient_layer_band": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "elapsed_seconds": 11.85,
+  "peak_rss_gib": 4.202,
+  "runtime_estimate_2xt4_hours": 2.2,
+  "notes": "Model activations are extracted one model at a time and cached as CPU fp32 tensors. See kernel comments for eot_bos and subject-offset convention.",
+  "arms": {
+    "FULL": {
+      "hits": {
+        "9617": {
+          "target_token_id": 31064,
+          "top1_token_id": 98431,
+          "hit": false
+        },
+        "4113": {
+          "target_token_id": 5100,
+          "top1_token_id": 41054,
+          "hit": false
+        },
+        "21476": {
+          "target_token_id": 38755,
+          "top1_token_id": 73483,
+          "hit": false
+        },
+        "342": {
+          "target_token_id": 29513,
+          "top1_token_id": 13866,
+          "hit": false
+        },
+        "13492": {
+          "target_token_id": 16986,
+          "top1_token_id": 108372,
+          "hit": false
+        }
+      },
+      "preservation": {
+        "21607": {
+          "target_token_id": 10174,
+          "top1_token_id": 108372,
+          "hit": false
+        },
+        "18115": {
+          "target_token_id": 6364,
+          "top1_token_id": 108372,
+          "hit": false
+        },
+        "20523": {
+          "target_token_id": 20500,
+          "top1_token_id": 108372,
+          "hit": false
+        },
+        "100": {
+          "target_token_id": 14910,
+          "top1_token_id": 990,
+          "hit": false
+        },
+        "17778": {
+          "target_token_id": 7148,
+          "top1_token_id": 43004,
+          "hit": false
+        }
+      },
+      "edit_delta_norm_mean": 12052.83203125
+    },
+    "BARE-D": {
+      "hits": {
+        "9617": {
+          "target_token_id": 31064,
+          "top1_token_id": 140937,
+          "hit": false
+        },
+        "4113": {
+          "target_token_id": 5100,
+          "top1_token_id": 4629,
+          "hit": false
+        },
+        "21476": {
+          "target_token_id": 38755,
+          "top1_token_id": 4629,
+          "hit": false
+        },
+        "342": {
+          "target_token_id": 29513,
+          "top1_token_id": 129954,
+          "hit": false
+        },
+        "13492": {
+          "target_token_id": 16986,
+          "top1_token_id": 113039,
+          "hit": false
+        }
+      },
+      "preservation": {
+        "21607": {
+          "target_token_id": 10174,
+          "top1_token_id": 112150,
+          "hit": false
+        },
+        "18115": {
+          "target_token_id": 6364,
+          "top1_token_id": 4629,
+          "hit": false
+        },
+        "20523": {
+          "target_token_id": 20500,
+          "top1_token_id": 4629,
+          "hit": false
+        },
+        "100": {
+          "target_token_id": 14910,
+          "top1_token_id": 15580,
+          "hit": false
+        },
+        "17778": {
+          "target_token_id": 7148,
+          "top1_token_id": 271,
+          "hit": false
+        }
+      },
+      "edit_delta_norm_mean": 12319.4794921875
+    },
+    "RAND-DIR": {
+      "hits": {
+        "9617": {
+          "target_token_id": 31064,
+          "top1_token_id": 5694,
+          "hit": false
+        },
+        "4113": {
+          "target_token_id": 5100,
+          "top1_token_id": 134493,
+          "hit": false
+        },
+        "21476": {
+          "target_token_id": 38755,
+          "top1_token_id": 5694,
+          "hit": false
+        },
+        "342": {
+          "target_token_id": 29513,
+          "top1_token_id": 114579,
+          "hit": false
+        },
+        "13492": {
+          "target_token_id": 16986,
+          "top1_token_id": 134493,
+          "hit": false
+        }
+      },
+      "preservation": {
+        "21607": {
+          "target_token_id": 10174,
+          "top1_token_id": 5694,
+          "hit": false
+        },
+        "18115": {
+          "target_token_id": 6364,
+          "top1_token_id": 100219,
+          "hit": false
+        },
+        "20523": {
+          "target_token_id": 20500,
+          "top1_token_id": 27099,
+          "hit": false
+        },
+        "100": {
+          "target_token_id": 14910,
+          "top1_token_id": 99436,
+          "hit": false
+        },
+        "17778": {
+          "target_token_id": 7148,
+          "top1_token_id": 121045,
+          "hit": false
+        }
+      },
+      "edit_delta_norm_mean": 15784.8544921875
+    }
+  }
+}

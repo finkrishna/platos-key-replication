@@ -5,9 +5,9 @@
 **Who did this, and how much to trust it.** I'm not an interpretability researcher. This replication
 was designed, run and checked by AI agents: Claude (Anthropic) as project lead, Grok (xAI) writing and
 running the code, and Codex (OpenAI) as an independent reviewer that re-derived results and tried to
-break them. I directed the work and decided what to test. Everything here is small-scale (models of
-0.5–1.7 billion parameters, on one laptop), and every number is reproducible from the repo ⟨link⟩.
-Corrections are very welcome.
+break them. I directed the work and decided what to test. Findings 1–4 use small models (0.5–1.7
+billion parameters, on one laptop). Finding 5 is one 7B pair, on free Kaggle GPUs. Every number is
+reproducible from the repo ⟨link⟩. Corrections are very welcome.
 
 ## The idea we tested
 
@@ -29,8 +29,10 @@ if so, **what does the rotated vector carry: the entity, or what the model knows
   banks), split by subject so no subject appears in both fitting and testing.
 - **Protocol:** each step had a written brief with pass/fail rules fixed before looking at test data.
   Layers and settings were chosen on a validation split, and the test split was scored once.
+- **A 7B check:** Mistral-7B and Qwen2.5-7B, both directions, on free Kaggle GPUs. One pair only.
 - **Checks:** Codex independently re-implemented the maths, reproduced runs on a different backend,
-  recomputed every statistic, and graded every claim in the producer's reports.
+  recomputed every statistic, and graded every claim in the producer's reports. For the 7B edit,
+  Codex also reran the first Mistral→Qwen test batch with its own code.
 
 ## Finding 1: the rotation works, but it needs data
 
@@ -130,6 +132,77 @@ Apple GPU fp16). Per-fact agreement was κ = 0.95 for their method, 0.90 for the
 facts before the edit, 0/200 after). It recomputed every statistic in this section from the saved
 per-fact results, and its audit of the extra controls caught one leak (item 6 below), which we fixed.
 
+## Finding 4: a key from a different question works almost as well
+
+Finding 2 left an open test. If the swapped key is mostly the entity, then a key taken from a
+*different* relation about the same subject should still answer the question we paste it into, and
+it should rarely leak the source question's answer. We pre-registered that comparison on the same
+small models. Only the cross-model test cells count. Within-model rows use the same rule and are
+not part of the pre-registered reading.
+
+At those cells, a key from a different relation transfers 93–98% as often as the matched key, and
+it leaks the source answer in at most 1 of 325 trials. That meets the rule we wrote down in advance
+(`identity_sufficient`) at those cells.
+
+Validation was less tidy. At late source layers the matched-minus-mismatched gap was about 16–18
+points. On the test split those gaps shrank to 1.5–3 points. We do not treat this as evidence that
+the representations are identity-only in general.
+
+We also tried the idea inside the Imprint edit: write in a donor state from a different relation.
+That arm is descriptive only. 272 of the 300 donors were not another CounterFact relation. They were
+a fallback prompt of the form "X is", close to the bare-subject state and not the same state
+(cosine 0.94), and they went through a different map than the bare-subject arm. On the 28 donors
+that really were another relation, the edit recovered 7, and the bare-subject donor recovered 8.
+
+## Finding 5: at 7B (Mistral-7B ↔ Qwen2.5-7B, free Kaggle GPUs)
+
+One pair, both directions, scored by the first token of the answer. The layer pair and the rule for
+a tied λ were fixed in the Stage 1 code, not in the brief. For Qwen→Mistral every λ we tried tied
+on validation, at 33 of 100, and that tie rule picked λ = 5.
+
+**Stage 0.** On Mistral→Qwen the closed-form edit recovered 33%. Imprint reported 39% on their own
+pair. The difference sits inside the ±8 point gate we set beforehand.
+
+**The swap.** The rotated key is 0.99 of the self-swap from Mistral to Qwen, and 0.79 the other way.
+The bare-subject baseline is 1.00 and 0.90 of that same self-swap. The map was fit on 2,157 pairs.
+Both models did not know 3,000 shared subjects outside the items we held out, so the fit is short
+of the size we had asked for.
+
+**The edit.** The chart and the table use the corrected wrong-subject donor. The first version of
+that control leaked facts from other pools (item 8 below).
+
+![At 7B, recovery by what was written in, both directions](figures/imprint_controls_7b.png)
+
+| What we wrote | Mistral → Qwen | Qwen → Mistral |
+|---|---|---|
+| Shuffled map (the original control) | 7.7% | 20.7% |
+| Recipient's own bare subject | 8.0% | 6.3% |
+| Random push, same size | 10.7% | 17.3% |
+| Donor, wrong subject (corrected) | 10.3% | 19.3% |
+| Donor, bare subject | 30.7% | 28.0% |
+| Donor, full question (their method) | **33.7%** | **35.3%** |
+
+Imprint beats the same-size random push and the corrected wrong-subject donor in both directions.
+The donor's bare state accounts for about 87% of the full question's gain over that random push
+from Mistral to Qwen (95% CI 0.71–1.05), and about 59% the other way (95% CI 0.36–0.78). An interval
+that runs past 1 means a resample can put the bare state ahead of the full question.
+
+**Facts the recipient ranked outside its top 10.** From Mistral to Qwen, 28 of 105 such facts were
+recovered. On those same facts the shuffled map recovered 0, the random push recovered 0, and the
+bare donor recovered 24. Some of those answers are guessable from the name. This is a count, not a
+causal claim.
+
+**When the donor doesn't know.** On a fresh set of 100 facts that both models get wrong, in each
+direction, we did not detect an effect. That is not proof of zero.
+
+**Independent rerun.** Codex reran Mistral→Qwen, first test batch only, with its own extraction,
+pairing, maps, targets, and scoring. Against our saved hits: full question 34 vs 34 (κ 0.96), bare
+donor 29 vs 27 (κ 0.85), random push 8 vs 6 (κ 0.69). We saved preservation only in aggregate, so
+that part was not compared fact by fact.
+
+Our runs plus that rerun used about 10.7 of the 20 device-hours we budgeted. A device-hour here is
+two T4s times one hour of wall clock.
+
 ## What we got wrong along the way
 
 We think this is as useful as the results:
@@ -144,11 +217,19 @@ We think this is as useful as the results:
    is "the edit collapsed".
 6. **A leaky control:** our wrong-subject control borrowed three donor facts from the evaluation sets.
    Codex caught it; the clean rerun moved that control from 19.0% to 20.0%.
+7. **The 7B manifest was not saved** with the first Stage 1 pull, so the split could not be replayed
+   from the result file alone. A later run saved it.
+8. **The wrong-subject leak came back at 7B.** Extra donor facts overlapped other pools. The table
+   above uses the corrected arm. The full question still beats that arm in both directions.
+9. **The first independent-check kernel was invalid.** Review caught it before any GPU time was spent
+   on it.
 
 ## Limits
 
-- Small models (0.5–1.7B), two model families, one machine (Apple M4; MPS fp16). Independent QC ran on
-  CPU fp32, with per-fact agreement checked on one test batch.
+- Findings 1–4: small models (0.5–1.7B), two families, one machine (Apple M4; MPS fp16). Independent
+  QC ran on CPU fp32, with per-fact agreement checked on one test batch.
+- Finding 5 is one 7B pair (Mistral and Qwen), on free Kaggle GPUs. The Qwen→Mistral λ was chosen by
+  a tie rule after every λ tied on validation. Preservation there was compared only in aggregate.
 - Scoring is "first token of the answer", which is lenient for multi-word answers.
 - The Imprint result rests on one direction, and on 28 facts for the "didn't know at all" group.
 - B-lex is a within-model baseline. It bounds what the rotation *could* carry; it doesn't decompose
@@ -171,13 +252,20 @@ for "dark memory" claims.
 
 ## Open questions
 
-- Does the identity share hold at 7B+, where Imprint reported its results?
-- A test where identity alone *can't* succeed: same subject, different relation, different answer.
-- Why the closed-form edit fails on SmolLM2 but not on Qwen.
+- **Does the identity share hold at 7B+?** Partly, for this one pair. At 7B the bare-subject state is
+  1.00 and 0.90 of the self-swap, and the rotated key is 0.99 and 0.79 of it (Finding 5). The fit was
+  2,157 pairs, short of 3,000, and we have not tried a second 7B pair. Whether the share keeps moving
+  with scale is still open.
+- **Same subject, different relation, different answer.** Partly. At the pre-registered cross-model
+  cells a different-relation key transfers 93–98% as often as the matched key and leaks the source
+  answer in at most 1 of 325 trials, which met `identity_sufficient` there (Finding 4). The validation
+  gaps of about 16–18 points shrank to 1.5–3 points on test, so this is not a general claim that the
+  key is identity only. The Imprint other-relation arm does not settle it either. It is descriptive only.
+- Why the closed-form edit fails on SmolLM2 but not on Qwen. Still open. We did not retune it.
 
-*Every quoted result traces to `results/*/results.json`, and the cross-backend κ checks to
-`results/qc/i34-qc-step7-batch1.json`; `scripts/verify_results.py` recomputes them. Hardware, timings and
-protocol details come from `scripts/reproduce.md` and the process record in `docs/process/`.*
+*Quoted results trace to `results/*/results.json`, `results/i6/results.json`, `results/i7/`, and the QC
+files under `results/qc/`. `scripts/verify_results.py` recomputes them. Hardware, timings and protocol
+details come from `scripts/reproduce.md` and the process record in `docs/process/`.*
 
 
 ## Repo map
@@ -186,14 +274,16 @@ protocol details come from `scripts/reproduce.md` and the process record in `doc
 | --- | --- |
 | `README.md` | This note. |
 | `REVIEWER-NOTE.md` | Placeholder for the project manager. |
-| `interp/` | Runners and tests for I1, I2, I2b, I3, I4, I4c, and I4d. |
+| `interp/` | Runners and tests for I1 through I4, plus the I6 runner and the I7 fact-mapping helpers. |
+| `kaggle/i7/` | The 7B notebook code (Stage 0, Stage 1, and the manifest fix). |
+| `qc/` | Independent check scripts, including the I6 and I7 audits. |
 | `vendor_imprint/` | Vendored Plato's Imprint Stage 2, with its license. |
 | `data/` | Probe tables and subject splits. CounterFact is downloaded, not stored here. |
 | `results/` | `results.json` and the small figures. Activation caches are not included. |
 | `scripts/verify_results.py` | Recomputes the statistics in this note. |
 | `scripts/reproduce.md` | Commands, recorded wall time, and which models each step loads. |
 | `scripts/get_counterfact.sh` | Downloads CounterFact and checks its sha256. |
-| `docs/process/` | Briefs, producer reports, QC reports, and the two PM acceptances, in order. |
+| `docs/process/` | Briefs, producer reports, QC reports, and the PM acceptances, in order. |
 | `THIRD_PARTY.md` | Imprint, CounterFact, and the model licenses. |
 
 `results/i2/results.json` is the small-fit run quoted as the 9–12% first attempt. The later fit is `results/i2b/`.
@@ -201,6 +291,8 @@ protocol details come from `scripts/reproduce.md` and the process record in `doc
 ## Reproduce
 
 The Finding 3 chart is drawn from `results/i4/results.json` by `python scripts/make_imprint_chart.py`.
+The Finding 5 chart is drawn from `results/i7/stage1_v2.json` and `results/i7/i7c_results.json` by
+`python scripts/make_imprint_chart_7b.py`.
 
 Check the numbers in this note, with no model weights:
 

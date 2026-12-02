@@ -1,0 +1,10 @@
+{
+  "id": "OWNER/i7-qc-rerun",
+  "title": "I7 independent QC rerun",
+  "code_file": "qc_rerun.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true
+}

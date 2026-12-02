@@ -1,0 +1,438 @@
+{
+  "split_checks": {
+    "mistral_to_qwen": {
+      "manifest_test_index_match": true,
+      "stage1_test_match": true,
+      "batch_sizes": [
+        100,
+        100,
+        100
+      ]
+    },
+    "qwen_to_mistral": {
+      "manifest_test_index_match": true,
+      "stage1_test_match": true,
+      "batch_sizes": [
+        100,
+        100,
+        100
+      ]
+    }
+  },
+  "disjointness": {
+    "mistral_to_qwen": {
+      "pool_pairs": {
+        "val/fit": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "val/bg": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "val/preserve": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "val/dkn": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "val/swap_fit": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "val/test": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "fit/bg": {
+          "case_id_overlap": 600,
+          "subject_overlap": 600,
+          "expected_subset": true
+        },
+        "fit/preserve": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "fit/dkn": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "fit/swap_fit": {
+          "case_id_overlap": 1099,
+          "subject_overlap": 1099,
+          "expected_subset": false
+        },
+        "fit/test": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "bg/preserve": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "bg/dkn": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "bg/swap_fit": {
+          "case_id_overlap": 553,
+          "subject_overlap": 553,
+          "expected_subset": false
+        },
+        "bg/test": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "preserve/dkn": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "preserve/swap_fit": {
+          "case_id_overlap": 189,
+          "subject_overlap": 189,
+          "expected_subset": false
+        },
+        "preserve/test": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "dkn/swap_fit": {
+          "case_id_overlap": 0,
+          "subject_overlap": 1,
+          "expected_subset": false
+        },
+        "dkn/test": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "swap_fit/test": {
+          "case_id_overlap": 0,
+          "subject_overlap": 5,
+          "expected_subset": false
+        }
+      },
+      "wrong_extra_case_overlap": 0,
+      "wrong_extra_subject_overlap": 0
+    },
+    "qwen_to_mistral": {
+      "pool_pairs": {
+        "val/fit": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "val/bg": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "val/preserve": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "val/dkn": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "val/swap_fit": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "val/test": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "fit/bg": {
+          "case_id_overlap": 600,
+          "subject_overlap": 600,
+          "expected_subset": true
+        },
+        "fit/preserve": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "fit/dkn": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "fit/swap_fit": {
+          "case_id_overlap": 1112,
+          "subject_overlap": 1112,
+          "expected_subset": false
+        },
+        "fit/test": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "bg/preserve": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "bg/dkn": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "bg/swap_fit": {
+          "case_id_overlap": 561,
+          "subject_overlap": 561,
+          "expected_subset": false
+        },
+        "bg/test": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "preserve/dkn": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "preserve/swap_fit": {
+          "case_id_overlap": 178,
+          "subject_overlap": 178,
+          "expected_subset": false
+        },
+        "preserve/test": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "dkn/swap_fit": {
+          "case_id_overlap": 0,
+          "subject_overlap": 2,
+          "expected_subset": false
+        },
+        "dkn/test": {
+          "case_id_overlap": 0,
+          "subject_overlap": 0,
+          "expected_subset": false
+        },
+        "swap_fit/test": {
+          "case_id_overlap": 0,
+          "subject_overlap": 7,
+          "expected_subset": false
+        }
+      },
+      "wrong_extra_case_overlap": 0,
+      "wrong_extra_subject_overlap": 0
+    }
+  },
+  "wrong_mcnemar": {
+    "mistral_to_qwen": {
+      "FULL_vs_new_WRONG_n10_n01": [
+        87,
+        17
+      ],
+      "recomputed_exact_p": 1.6725939198413861e-12,
+      "reported": {
+        "n01": 17,
+        "n10": 87,
+        "n_discordant": 104,
+        "p": 1.6725939198413861e-12
+      }
+    },
+    "qwen_to_mistral": {
+      "FULL_vs_new_WRONG_n10_n01": [
+        69,
+        21
+      ],
+      "recomputed_exact_p": 3.881817444056319e-07,
+      "reported": {
+        "n01": 21,
+        "n10": 69,
+        "n_discordant": 90,
+        "p": 3.881817444056319e-07
+      }
+    }
+  },
+  "absent_target_controls": {
+    "Montreal": {
+      "n_absent_with_target": 2,
+      "FULL_hits": 2,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    },
+    "jazz": {
+      "n_absent_with_target": 2,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 2
+    },
+    "actor": {
+      "n_absent_with_target": 1,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    },
+    "Russia": {
+      "n_absent_with_target": 2,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 1
+    },
+    "Chicago": {
+      "n_absent_with_target": 4,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    },
+    "French": {
+      "n_absent_with_target": 4,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    },
+    "NBC": {
+      "n_absent_with_target": 19,
+      "FULL_hits": 4,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 2
+    },
+    "Netflix": {
+      "n_absent_with_target": 1,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    },
+    "Belgium": {
+      "n_absent_with_target": 1,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    },
+    "Stockholm": {
+      "n_absent_with_target": 1,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    },
+    "Finland": {
+      "n_absent_with_target": 1,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    },
+    "Australia": {
+      "n_absent_with_target": 1,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    },
+    "guitar": {
+      "n_absent_with_target": 1,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    },
+    "Russian": {
+      "n_absent_with_target": 1,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    },
+    "CBS": {
+      "n_absent_with_target": 7,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    },
+    "Singapore": {
+      "n_absent_with_target": 2,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    },
+    "Japan": {
+      "n_absent_with_target": 1,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    },
+    "Toronto": {
+      "n_absent_with_target": 1,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    },
+    "Apple": {
+      "n_absent_with_target": 4,
+      "FULL_hits": 2,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 1
+    },
+    "English": {
+      "n_absent_with_target": 3,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 1
+    },
+    "Berlin": {
+      "n_absent_with_target": 3,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    },
+    "Italian": {
+      "n_absent_with_target": 3,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    },
+    "Polish": {
+      "n_absent_with_target": 1,
+      "FULL_hits": 1,
+      "RAND-DIR_hits": 0,
+      "SHUF_hits": 0,
+      "new_WRONG-SUBJ_hits": 0
+    }
+  },
+  "absent_target_fact_count": 28
+}

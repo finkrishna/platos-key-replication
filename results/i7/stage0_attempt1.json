@@ -1,0 +1,47 @@
+{
+  "task": "I7",
+  "stage": 0,
+  "direction": "mistral_to_qwen7b",
+  "models": {
+    "donor": {
+      "repo": "mistralai/Mistral-7B-v0.3",
+      "revision": "caa1feb0e54d415e2df31207e5f4e273e33509b1"
+    },
+    "recipient": {
+      "repo": "Qwen/Qwen2.5-7B",
+      "revision": "d149729398750b98c0af14eb82c78cfe92750796"
+    }
+  },
+  "lambda": 2.0,
+  "beta": 0.8,
+  "sink_mode": "eot_bos",
+  "dtype": "fp16",
+  "woodbury": "fp32 solve on CPU, fp32 weight add, stored fp16",
+  "seed": 20261130,
+  "gpu": {
+    "n_gpu": 2,
+    "total_bytes": 31272075264,
+    "devices": [
+      {
+        "index": 0,
+        "name": "Tesla T4",
+        "total_bytes": 15636037632
+      },
+      {
+        "index": 1,
+        "name": "Tesla T4",
+        "total_bytes": 15636037632
+      }
+    ]
+  },
+  "status": "ERROR",
+  "counterfact_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+  "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 260.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 52.81 MiB is free. Including non-PyTorch memory, this process has 14.51 GiB memory in use. Of the allocated memory 14.36 GiB is allocated by PyTorch, and 20.81 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+  "elapsed_sec": 885.39,
+  "attempt": 1,
+  "kernel": "private/i7-stage0-mistral-qwen",
+  "kernel_version": 1,
+  "gpu_hours_note": "elapsed_sec is wall time. Two T4s were attached. Device-hours = 2 * elapsed_sec/3600.",
+  "wall_hours": 0.2459,
+  "device_hours_2xT4": 0.4919
+}

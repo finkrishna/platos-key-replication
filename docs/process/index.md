@@ -8,6 +8,8 @@ The product owner directed the questions. Three agents did the work, and the fil
 
 There is no PM acceptance note for I3 or I4 in the source tree. I4b, I4c, and I4d do not have separate producer reports. Their results are in the I4 report.
 
+I6 and I7 are included after that package. Each one has its brief, the producer report, the QC brief, the QC report, and the PM acceptance. The I7c brief sits with the I7 report, which records the manifest and the corrected wrong-subject arm. Kernel addresses in those copies are written as a private Kaggle notebook, with the code under `kaggle/i7/`.
+
 | # | File | Role |
 | --- | --- | --- |
 | 01 | `01-task-I1-inspection-harness.md` | Task brief |
@@ -40,3 +42,15 @@ There is no PM acceptance note for I3 or I4 in the source tree. I4b, I4c, and I4
 Absolute paths in the original briefs have been replaced with `<repo>`, `<qc-worktree>`, or `<local path>`.
 
 | 25 | `25-report-I5-QC.md` | Independent fresh-clone and article QC report |
+| 26 | `26-task-I6-relation-swap.md` | Task brief |
+| 27 | `27-report-I6-relation-swap.md` | Producer report |
+| 28 | `28-task-I6-QC.md` | QC brief |
+| 29 | `29-report-I6-QC.md` | QC report |
+| 30 | `30-pm-I6-acceptance.md` | PM acceptance |
+| 31 | `31-task-I7-scale-7b-kaggle.md` | Task brief |
+| 32 | `32-task-I7c-manifest-and-wrongsubj.md` | Task brief for the manifest and the wrong-subject fix |
+| 33 | `33-report-I7-scale-7b-kaggle.md` | Producer report, including I7c |
+| 34 | `34-task-I7-QC.md` | QC brief |
+| 35 | `35-report-I7-QC.md` | QC report |
+| 36 | `36-pm-I7-acceptance.md` | PM acceptance |
+| 37 | `37-task-I8-public-repo-update.md` | Task brief for this update |
