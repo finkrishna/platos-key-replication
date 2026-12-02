@@ -36,7 +36,8 @@ useful thing you can tell us is **where a specialist would disagree.**
 
 - Small models (0.5–1.7B), two families, one Apple M4 (MPS fp16). An independent CPU fp32 rerun agrees
   per fact (κ 0.90–1.0 on the main arms; 0.65 on the shuffled control).
-- The Imprint conclusions rest on one direction, 300 test facts, and only 28 "unknown to recipient" facts.
+- The 1.5B Imprint result rests on one direction, 300 test facts, and only 28 "unknown to recipient" facts.
+  The 7B result covers both directions but only one model pair.
 - The post-hoc controls (random push, wrong-subject donor, donor-knows-nothing) were added after QC
   suggested them.
 - Added since the first draft: one 7B pair (Mistral-7B ↔ Qwen2.5-7B, free Kaggle GPUs; README Finding 5)

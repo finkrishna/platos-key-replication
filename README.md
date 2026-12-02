@@ -141,7 +141,8 @@ it should rarely leak the source question's answer. We pre-registered that compa
 small models. Only the cross-model test cells count. Within-model rows use the same rule and are
 not part of the pre-registered reading.
 
-At those cells, a key from a different relation transfers 93–98% as often as the matched key, and
+At the pre-registered cross-model test cells, a different-relation key transfers 93–98% as often as
+a matched key, and
 it leaks the source answer in at most 1 of 325 trials. That meets the rule we wrote down in advance
 (`identity_sufficient`) at those cells.
 
@@ -165,9 +166,9 @@ on validation, at 33 of 100, and that tie rule picked λ = 5.
 pair. The difference sits inside the ±8 point gate we set beforehand.
 
 **The swap.** The rotated key is 0.99 of the self-swap from Mistral to Qwen, and 0.79 the other way.
-The bare-subject baseline is 1.00 and 0.90 of that same self-swap. The map was fit on 2,157 pairs:
-fewer than 3,000 subjects were known to both models outside the held-out items, so the fit is
-short of the size we had asked for.
+The bare-subject baseline is 1.00 and 0.90 of that same self-swap. We fit the map on 2,157 subject
+pairs. Fewer than 3,000 subjects were known to both models outside the held-out set, below the fit
+size we had asked for.
 
 **The edit.** The chart and the table use the corrected wrong-subject donor. The first version of
 that control leaked facts from other pools (item 8 below).
@@ -184,8 +185,8 @@ that control leaked facts from other pools (item 8 below).
 | Donor, full question (their method) | **33.7%** | **35.3%** |
 
 Imprint beats the same-size random push and the corrected wrong-subject donor in both directions.
-The donor's bare state accounts for about 87% of the full question's gain over that random push
-from Mistral to Qwen (95% CI 0.71–1.05), and about 59% the other way (95% CI 0.36–0.78). An interval
+Compared with the same-size random push, the donor's bare state accounts for about 87% of the
+full question's gain from Mistral to Qwen (95% CI 0.71–1.05), and about 59% the other way (95% CI 0.36–0.78). An interval
 that runs past 1 means a resample can put the bare state ahead of the full question.
 
 **Facts the recipient ranked outside its top 10.** From Mistral to Qwen, 28 of 105 such facts were
