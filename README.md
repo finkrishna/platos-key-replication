@@ -1,13 +1,14 @@
 # What does a "Plato's Key" actually carry? A small, agent-run replication
 
-*DRAFT, not for circulation. Numbers marked ⟨QC⟩ wait on independent QC.*
+*Status: preliminary. Every number below has passed independent QC by a second agent; a review by a
+specialist in the field is still pending. Corrections are welcome (open an issue).*
 
 **Who did this, and how much to trust it.** I'm not an interpretability researcher. This replication
 was designed, run and checked by AI agents: Claude (Anthropic) as project lead, Grok (xAI) writing and
 running the code, and Codex (OpenAI) as an independent reviewer that re-derived results and tried to
 break them. I directed the work and decided what to test. Findings 1–4 use small models (0.5–1.7
 billion parameters, on one laptop). Finding 5 is one 7B pair, on free Kaggle GPUs. Every number is
-reproducible from the repo ⟨link⟩. Corrections are very welcome.
+reproducible from this repo. Corrections are very welcome.
 
 ## The idea we tested
 
@@ -164,9 +165,9 @@ on validation, at 33 of 100, and that tie rule picked λ = 5.
 pair. The difference sits inside the ±8 point gate we set beforehand.
 
 **The swap.** The rotated key is 0.99 of the self-swap from Mistral to Qwen, and 0.79 the other way.
-The bare-subject baseline is 1.00 and 0.90 of that same self-swap. The map was fit on 2,157 pairs.
-Both models did not know 3,000 shared subjects outside the items we held out, so the fit is short
-of the size we had asked for.
+The bare-subject baseline is 1.00 and 0.90 of that same self-swap. The map was fit on 2,157 pairs:
+fewer than 3,000 subjects were known to both models outside the held-out items, so the fit is
+short of the size we had asked for.
 
 **The edit.** The chart and the table use the corrected wrong-subject donor. The first version of
 that control leaked facts from other pools (item 8 below).
@@ -200,8 +201,8 @@ pairing, maps, targets, and scoring. Against our saved hits: full question 34 vs
 donor 29 vs 27 (κ 0.85), random push 8 vs 6 (κ 0.69). We saved preservation only in aggregate, so
 that part was not compared fact by fact.
 
-Our runs plus that rerun used about 10.7 of the 20 device-hours we budgeted. A device-hour here is
-two T4s times one hour of wall clock.
+Our runs plus that rerun used about 10.7 of the 20 device-hours we budgeted. Device-hours are counted
+per GPU, so one hour on Kaggle's two T4s counts as two.
 
 ## What we got wrong along the way
 
@@ -231,7 +232,8 @@ We think this is as useful as the results:
 - Finding 5 is one 7B pair (Mistral and Qwen), on free Kaggle GPUs. The Qwen→Mistral λ was chosen by
   a tie rule after every λ tied on validation. Preservation there was compared only in aggregate.
 - Scoring is "first token of the answer", which is lenient for multi-word answers.
-- The Imprint result rests on one direction, and on 28 facts for the "didn't know at all" group.
+- At 1.5B the Imprint result rests on one direction (SmolLM2 → Qwen), and on 28 facts for the "didn't
+  know at all" group. At 7B it rests on one model pair.
 - B-lex is a within-model baseline. It bounds what the rotation *could* carry; it doesn't decompose
   what it *does* carry.
 
@@ -273,7 +275,7 @@ details come from `scripts/reproduce.md` and the process record in `docs/process
 | Path | What it is |
 | --- | --- |
 | `README.md` | This note. |
-| `REVIEWER-NOTE.md` | Placeholder for the project manager. |
+| `REVIEWER-NOTE.md` | A one-hour guide for a specialist reviewer: claims, weak spots, where to push. |
 | `interp/` | Runners and tests for I1 through I4, plus the I6 runner and the I7 fact-mapping helpers. |
 | `kaggle/i7/` | The 7B notebook code (Stage 0, Stage 1, and the manifest fix). |
 | `qc/` | Independent check scripts, including the I6 and I7 audits. |

@@ -39,7 +39,17 @@ useful thing you can tell us is **where a specialist would disagree.**
 - The Imprint conclusions rest on one direction, 300 test facts, and only 28 "unknown to recipient" facts.
 - The post-hoc controls (random push, wrong-subject donor, donor-knows-nothing) were added after QC
   suggested them.
-- No model above 1.7B; no test where identity alone *cannot* succeed (same subject, different relation).
+- Added since the first draft: one 7B pair (Mistral-7B ↔ Qwen2.5-7B, free Kaggle GPUs; README Finding 5)
+  and a same-subject, different-relation key test (Finding 4). Both are narrow: one 7B pair, and
+  the relation test meets its rule only at the pre-registered cells.
+
+## Newer results worth a look (Findings 4 and 5)
+
+| Question | Where to look |
+|---|---|
+| Is the different-relation key test able to fail? Validation gaps of 16–18 pp at late layers shrank to 1.5–3 pp on test. | `interp/run_i6.py`, `results/i6/results.json`, I6 QC in `docs/process/` |
+| At 7B, are the arms comparable, and is the Stage 0 gate (33% vs their 39%, ±8 pp) a fair reproduction check? | `kaggle/i7/`, `results/i7/`, I7 QC in `docs/process/` |
+| The 28/105 'ranked outside top 10' recoveries: real transfer, or guessable answers? | `results/i7/test_facts.json` |
 
 ## How to check quickly
 
