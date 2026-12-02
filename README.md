@@ -146,6 +146,11 @@ a matched key, and
 it leaks the source answer in at most 1 of 325 trials. That meets the rule we wrote down in advance
 (`identity_sufficient`) at those cells.
 
+To make the comparison concrete: the source model builds its "France" state while reading a question
+about France's *currency*, and we paste that state into the other model while it answers a question
+about France's *capital*. The key still works almost as well as one built from the capital question.
+So it does not seem to carry the specific question. It behaves more like a general "France" vector.
+
 Validation was less tidy. At late source layers the matched-minus-mismatched gap was about 16–18
 points. On the test split those gaps shrank to 1.5–3 points. We do not treat this as evidence that
 the representations are identity-only in general.
@@ -265,6 +270,13 @@ for "dark memory" claims.
   gaps of about 16–18 points shrank to 1.5–3 points on test, so this is not a general claim that the
   key is identity only. The Imprint other-relation arm does not settle it either. It is descriptive only.
 - Why the closed-form edit fails on SmolLM2 but not on Qwen. Still open. We did not retune it.
+- **Did the donor supply the fact itself?** A reader suggested a cleaner test than ours, and we
+  think it is the right next step. Invent a fictional entity. Teach two copies of the same donor
+  model different random facts about it, which the recipient cannot know. Then check whether the
+  edited recipient gives the answer of whichever donor was used, on a fresh paraphrase. Our current
+  evidence for "donor knowledge" rests on facts the recipient happened not to know (28 at 1.5B, 105
+  at 7B in one direction). Not yet run. At 1.5B so few of those facts transferred (5 of 28) that a null result there
+  would say little, so 7B is the more useful setting.
 
 *Quoted results trace to `results/*/results.json`, `results/i6/results.json`, `results/i7/`, and the QC
 files under `results/qc/`. `scripts/verify_results.py` recomputes them. Hardware, timings and protocol
